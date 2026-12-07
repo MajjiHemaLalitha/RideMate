@@ -52,7 +52,7 @@ function filmHero(){
     +       '<a class="hud-skip" href="#/" data-scroll="after-film">Skip film '+icon('chevron-down')+'</a></div>'
     +     '</div>'
     +   '</div>'
-    +   '<div class="cine-sr sr-only">An illustrative animated film follows one ride at dawn: Ravi posts a trip at 7:58, Ananya meets him at the approved Benz Circle bus stop at 8:15, they verify plate, person, helmet and a pickup code, ride with location shared only inside the ride window, and arrive at the campus gate at 8:41 where sharing ends.</div>'
+    +   '<div class="cine-sr sr-only">An illustrative animated film follows one ride at dawn: Ravi posts a trip at 7:58, Ananya meets him at the approved Benz Circle bus stop at 8:15, they verify plate, person, helmet after the driver accepted with her ride code, ride with location shared only inside the ride window, and arrive at the campus gate at 8:41 where sharing ends.</div>'
     + '</div></section><div id="after-film"></div>';
 }
 
@@ -151,7 +151,7 @@ function bindFilmPlayer(){
   const fmt = s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
   const tr = v.textTracks && v.textTracks[0];
   if(tr) tr.mode = 'hidden';
-  const CUES = [[0,1.3,'Before dawn. One trip is already planned across the city.'],[1.3,4.3,'7:58 — Ravi publishes the ride he is already making.'],[4.3,5.6,'8:15 — Benz Circle bus stop: an approved pickup pin.'],[5.6,6.7,'8:16 — Plate, person, helmet. Pickup code confirms the handover.'],[6.7,8.7,'8:29 — Location shared only inside the ride window.'],[8.7,99,'8:41 — VIT-AP main gate. Sharing ends.']];
+  const CUES = [[0,1.3,'Before dawn. One trip is already planned across the city.'],[1.3,4.3,'7:58 — Ravi publishes the ride he is already making.'],[4.3,5.6,'8:15 — Benz Circle bus stop: an approved pickup pin.'],[5.6,6.7,'8:16 — Plate, person, helmet. The ride code was checked when he accepted.'],[6.7,8.7,'8:29 — Location shared only inside the ride window.'],[8.7,99,'8:41 — VIT-AP main gate. Sharing ends.']];
   const cue = ()=>{ const c = CUES.find(x=>v.currentTime>=x[0] && v.currentTime<x[1]); const t = c ? c[2] : ''; if(cap.textContent!==t) cap.textContent = t; };
   v.addEventListener('timeupdate', cue); cue();
   v.addEventListener('timeupdate', ()=>{ if(v.duration){ range.value = Math.round(v.currentTime/v.duration*1000); time.textContent = fmt(v.currentTime)+' / '+fmt(v.duration); } });

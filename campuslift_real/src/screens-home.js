@@ -48,7 +48,7 @@ function storyCardHTML(i){
   const s = STORY[i], c = s.card;
   return '<div class="sc-head"><span class="badge badge-'+(s.tone==='green'?'verified':s.tone)+'">'+esc(s.s)+'</span><span class="tiny muted">Stage '+(i+1)+' of 6</span></div>'
     + '<b class="sc-title">'+esc(c.title)+'</b>'
-    + (c.otp ? '<div class="otp-demo" aria-label="Example pickup code 4 8 2 1">'+'4821'.split('').map(d=>'<span class="num">'+d+'</span>').join('')+'</div>' : '')
+    + (c.otp ? '<div class="otp-demo" aria-label="Example ride code 4 8 2 1">'+'4821'.split('').map(d=>'<span class="num">'+d+'</span>').join('')+'</div>' : '')
     + '<dl class="sc-rows">'+c.rows.map(r=>'<div><dt>'+esc(r[0])+'</dt><dd class="num">'+esc(r[1])+'</dd></div>').join('')+'</dl>'
     + (c.sos ? '<div class="sos-demo">'+icon('alert-triangle')+'SOS</div>' : '')
     + '<p class="tiny muted">'+esc(c.foot)+'</p>'
