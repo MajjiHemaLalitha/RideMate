@@ -210,7 +210,7 @@ function render(){
   const {path, params} = parseHash();
   const r = ROUTES[path];
   if(!r){ location.replace('#/'); return; }
-  if((r.group==='app' || r.group==='admin') && !state.me){ location.replace('#/join?mode=login&next='+encodeURIComponent(path)); return; }
+  if((r.group==='app' || r.group==='admin') && !state.me){ location.replace('#/join?mode=login&next='+encodeURIComponent(location.hash.slice(1) || path)); return; }
   if(r.group==='admin' && state.me.role!=='admin'){ location.replace('#/app'); return; }
   if(r.group==='admin' && OWNER_PAGES.includes(r.adminPage) && !isOwnerMe()){ location.replace('#/admin'); return; }
   if((r.group==='app'||r.group==='admin') && !state.S){ el('#app').innerHTML = '<div class="boot"><span class="brand-mark">'+icon('route')+'</span><span class="small muted">Loading your rides…</span></div>'; return; }

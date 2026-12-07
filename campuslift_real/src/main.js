@@ -14,7 +14,7 @@ function formData(form){
 const FORMS = {
   async signup(d){ const r = await api('/api/auth/signup', d); if(r.needVerify){ auth.email = r.email; nav('/join?mode=verify'); return; }
     await afterLogin(d.role==='driver' ? '/vehicle' : '/find'); toast('Welcome to CampusLift!'); },
-  async login(d){ const r = await api('/api/auth/login', d); if(r.needVerify){ auth.email = r.email; toast('We emailed you a verification code.'); nav('/join?mode=verify'); return; } await afterLogin(d.next||'/app'); },
+  async login(d){ const r = await api('/api/auth/login', d); if(r.needVerify){ auth.email = r.email; toast('We emailed you a verification code.'); nav('/join?mode=verify'); return; } await afterLogin(/^\/[a-z]/i.test(d.next||'') ? d.next : '/app'); },
   async verify(d){ await api('/api/auth/verify', d); closeOverlay(); await afterLogin('/app'); toast('Email verified.'); },
   async forgot(d){ await api('/api/auth/forgot', d); auth.email = d.email; auth.step = 'reset'; render(); toast('If that account exists, a code is on its way.'); },
   async reset(d){ await api('/api/auth/reset', d); auth.step = 'form'; await afterLogin('/app'); toast('Password updated.'); },

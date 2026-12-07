@@ -216,7 +216,8 @@ function routeWithTransition(run){
   document.documentElement.dataset.vt = toApp===fromApp && toApp!=='public' ? 'inner' : 'page';
   window.__vt = true;
   const vt = document.startViewTransition(()=>{ run(); });
-  vt.finished.finally(()=>{ window.__vt = false; });
+  vt.ready.catch(()=>{}); vt.updateCallbackDone.catch(()=>{});
+  vt.finished.catch(()=>{}).finally(()=>{ window.__vt = false; });
 }
 
 /* ---------- keyboard shortcuts:  ?  and  g + key ---------- */

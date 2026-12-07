@@ -10,7 +10,7 @@ function JoinScreen(params){
   const s = state.settings||{};
   const side = '<aside class="join-side reveal"><img src="assets/clips/poster-2.webp" alt="" loading="lazy"><div class="join-side-copy">'
     + '<span class="eyebrow" style="color:var(--teal)">'+esc(s.campus||'Your campus')+'</span><h2 style="color:#fff">Same route. One shared seat.</h2>'
-    + '<ul class="join-points">'+['Verified students only, 18+','Approved pickup points on the driver’s route','₹'+((state.settings||{}).ratePerKm||3)+' per km, paid in cash','Pickup code + helmet check every ride','No phone numbers shared — chat in the app'].map(x=>'<li>'+icon('check-circle')+esc(x)+'</li>').join('')+'</ul></div></aside>';
+    + '<ul class="join-points">'+['Verified students only, 18+','Approved pickup points on the driver’s route','₹'+((state.settings||{}).ratePerKm||3)+' per km, paid in cash','Ride code to accept + helmet check every ride','No phone numbers shared — chat in the app'].map(x=>'<li>'+icon('check-circle')+esc(x)+'</li>').join('')+'</ul></div></aside>';
   let form = '';
   if(mode==='signup' && !role){
     form = '<h1 class="join-h">How will you use CampusLift?</h1><p class="small muted" style="margin-bottom:18px">You can do both later — this just decides where we take you first.</p>'
