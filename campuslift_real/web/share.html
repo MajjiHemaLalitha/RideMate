@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Live trip · CampusLift</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F7F6F1,#0B1622);--ink:light-dark(#0F1E2E,#EAF1F4);--card:light-dark(#fff,#132436);--line:light-dark(#E3E1DA,#22364A);--teal:#0E7C72}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px;display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+h1{font-size:1.5rem;margin:0;letter-spacing:-.02em}.muted{opacity:.65;font-size:.9rem}
+.badge{display:inline-block;padding:4px 10px;border-radius:99px;font-size:.8rem;font-weight:700;background:#DDF3EF;color:var(--teal)}
+.badge.off{background:#F5E1DE;color:#A2362C}
+#map{height:320px;border-radius:14px;overflow:hidden;background:var(--line)}
+a.btn{display:block;text-align:center;padding:14px;border-radius:14px;background:#C4453A;color:#fff;font-weight:700;text-decoration:none}
+ol{margin:0;padding-left:18px}li{margin:4px 0}
+</style></head>
+<body><main>
+<div class="card"><div class="muted">CampusLift · shared live trip</div><h1 id="t">Loading…</h1><p class="muted" id="s"></p><span class="badge" id="st"></span></div>
+<div class="card"><div id="map"></div><p class="muted" id="loc"></p></div>
+<div class="card"><b>Timeline</b><ol id="ev"></ol></div>
+<a class="btn" id="call" href="tel:112">Call 112 — emergency</a>
+<p class="muted">This page updates every 15 seconds and stops showing location when the ride ends.</p>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const token = location.pathname.split('/').pop(); let map, mk;
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function load(){
+  try{
+    const r = await fetch('/api/share/'+encodeURIComponent(token)); const d = await r.json();
+    if(!r.ok){ document.getElementById('t').textContent = d.error || 'This link has expired.'; return; }
+    document.getElementById('t').textContent = d.passenger+' is riding with '+d.driver;
+    document.getElementById('s').textContent = d.from+' → '+d.to+' · '+d.date+' '+d.depart+(d.vehicle?' · '+d.vehicle:'');
+    const st = document.getElementById('st'); st.textContent = d.active ? ({accepted:'Pickup coming up', arrived:'Driver at pickup', riding:'Ride in progress'})[d.status] : 'Ride '+d.status+' — sharing ended'; st.className = 'badge'+(d.active?'':' off');
+    document.getElementById('call').href = 'tel:'+d.emergency; document.getElementById('call').textContent = 'Call '+d.emergency+' — emergency';
+    document.getElementById('ev').innerHTML = (d.events||[]).map(e=>'<li>'+esc(e.label)+' <span class="muted">'+new Date(e.at).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'})+'</span></li>').join('');
+    const p = d.loc || (d.pickup && d.pickup.lat ? {lat:d.pickup.lat, lng:d.pickup.lng} : null);
+    document.getElementById('loc').textContent = d.loc ? 'Last update '+Math.round((Date.now()-d.loc.at)/1000)+' s ago' : (d.active ? 'Waiting for the first location update' : 'Location sharing has ended');
+    if(p && window.L){ if(!map){ map = L.map('map').setView([p.lat,p.lng], 15); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map); mk = L.marker([p.lat,p.lng]).addTo(map); } else { mk.setLatLng([p.lat,p.lng]); map.panTo([p.lat,p.lng]); } }
+    if(!d.active) clearInterval(timer);
+  }catch(e){ document.getElementById('loc').textContent = 'Could not refresh — check your connection.'; }
+}
+const timer = setInterval(load, 15000); load();
+</script></body></html>
