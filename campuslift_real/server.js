@@ -34,7 +34,10 @@ const SMTP = process.env.SMTP_HOST ? {
 } : null;
 const IS_VERCEL = !!process.env.VERCEL;
 /* Neon on Vercel sets several URLs; the direct (unpooled) one is preferred, the pooled one works too */
-const DB_URL = process.env.DATABASE_URL_UNPOOLED || process.env.POSTGRES_URL_NON_POOLING || process.env.DATABASE_URL || process.env.POSTGRES_URL || process.env.NEON_DATABASE_URL || '';
+/* also accepts the names Vercel makes when the database was connected with a custom prefix, e.g. DATABASE_POSTGRES_URL */
+const envEnding = (suffix) => { const k = Object.keys(process.env).find(k => k === suffix || k.endsWith('_' + suffix)); return k ? process.env[k] : ''; };
+const DB_URL = process.env.DATABASE_URL_UNPOOLED || process.env.POSTGRES_URL_NON_POOLING || process.env.DATABASE_URL || process.env.POSTGRES_URL || process.env.NEON_DATABASE_URL
+  || envEnding('DATABASE_URL_UNPOOLED') || envEnding('POSTGRES_URL_NON_POOLING') || envEnding('POSTGRES_URL') || envEnding('DATABASE_URL') || '';
 if (IS_VERCEL && !DB_URL) {
   /* Vercel's disk is wiped between requests, so a real database is required there. */
   const msg = 'CampusLift needs a database on Vercel. Open your Vercel project → Storage → Create → Neon (Postgres), connect it to this project, then redeploy.';
@@ -659,7 +662,7 @@ BK('arrived', ({ b, t, role, u }) => {
   if (role !== 'driver') fail(403, 'Only the driver can mark arrival'); if (b.status !== 'accepted') fail(409, 'Accept the request first.');
   if (now() < tripTime(t) - 45 * 60e3) fail(400, 'You can mark arrival close to departure time.');
   setStatus(b, 'arrived', 'Driver arrived at pickup');
-  notify(b.passenger_id, 'ride', `${firstName(u.name)} has arrived`, 'Check the plate, the person and the helmet, then share your pickup code.', '/ride?id=' + b.id);
+  notify(b.passenger_id, 'ride', `${firstName(u.name)} has arrived`, 'Check the plate, the person and the helmet before you sit.', '/ride?id=' + b.id);
 });
 BK('start', ({ b, t, role, body }) => {
   if (role !== 'driver') fail(403, 'Only the driver starts the ride'); if (!['arrived', 'accepted'].includes(b.status)) fail(409, 'The ride cannot start from here.');

@@ -33,7 +33,7 @@ Any host that runs Node 22 with a persistent disk works:
 - **VPS (any Linux)**: `node --no-warnings server.js` behind Nginx/Caddy for HTTPS; keep it alive with `pm2` or systemd.
 - **Docker**: `docker build -t campuslift . && docker run -p 3000:3000 -v campuslift-data:/data campuslift`
 
-> Vercel/Netlify "static" hosting is not enough on its own: CampusLift needs this server for accounts, data and live updates.
+> On Vercel, connect a Neon Postgres database (see "Deploy on Vercel" below). Plain static hosting (e.g. Netlify static) is not enough: CampusLift needs its server for accounts, data and live updates.
 
 HTTPS matters: browsers only share live location on `https://` (or `localhost`).
 
