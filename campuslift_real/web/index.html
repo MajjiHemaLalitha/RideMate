@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="CampusLift — verified students sharing the seat on a journey they are already making. Find a seat or offer a ride to campus.">
+<meta name="description" content="RideMate — verified students sharing the seat on a journey they are already making. Find a seat or offer a ride to campus.">
 <meta name="theme-color" content="#0F1E2E">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<title>CampusLift — Your campus route. One shared seat.</title>
+<title>RideMate — Your campus route. One shared seat.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>/* ==========================================================================
-   CAMPUSLIFT — Design System
+   RIDEMATE — Design System
    Tokens, primitives, layout, components, motion
    ========================================================================== */
 
@@ -1118,7 +1118,7 @@ html[data-motion="reduced"] .bubble.is-new{animation:none}
 }
 
 /* ==========================================================================
-   CAMPUSLIFT V2.5 — Design system additions
+   RIDEMATE V2.5 — Design system additions
    shells · navigation · overlays · marketing home · app surfaces · staff console
    ========================================================================== */
 
@@ -1739,7 +1739,7 @@ html[data-motion="reduced"] .bubble.is-new{animation:none}
 .wiz-step .grid{align-items:start}
 
 /* ==========================================================================
-   CAMPUSLIFT V3 PRO — cinematic layer
+   RIDEMATE V3 PRO — cinematic layer
    Film hero · marquee · chapters · reel · rules · film player · tour ·
    micro-interactions · view transitions. Tokens come from styles.css.
    ========================================================================== */
@@ -2034,7 +2034,7 @@ kbd{font-family:var(--font-body,inherit);font-size:.76rem;font-weight:700;paddin
 .map-badge svg{width:13px;height:13px;flex:none}
 
 /* ==========================================================================
-   CAMPUSLIFT — real-app layer: kerb clip film, auth, roles, live band,
+   RIDEMATE — real-app layer: kerb clip film, auth, roles, live band,
    app screens, ride flow, SOS hold, chat, admin console
    ========================================================================== */
 
@@ -2336,10 +2336,10 @@ legend.field-label{padding:0;margin-bottom:8px}
 <div id="overlay-host"></div>
 <div id="sr-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 <div id="toast-host" class="toast-host" role="status" aria-live="polite"></div>
-<noscript><div style="padding:40px;max-width:640px;margin:0 auto;font-family:system-ui"><h1>CampusLift</h1><p>CampusLift needs JavaScript. Please enable it or use a modern browser.</p></div></noscript>
+<noscript><div style="padding:40px;max-width:640px;margin:0 auto;font-family:system-ui"><h1>RideMate</h1><p>RideMate needs JavaScript. Please enable it or use a modern browser.</p></div></noscript>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
 <script>/* ==========================================================================
-   CAMPUSLIFT — Icon set (single stroke family, 24x24)
+   RIDEMATE — Icon set (single stroke family, 24x24)
    ========================================================================== */
 const ICONS = {
   home:'<path d="M3 10.6 12 3l9 7.6"/><path d="M5.5 9.6V20a1 1 0 0 0 1 1H10v-5.4h4V21h3.5a1 1 0 0 0 1-1V9.6"/>',
@@ -2419,7 +2419,7 @@ function icon(name, cls, extra){
 
 ;
 /* ==========================================================================
-   CAMPUSLIFT — core: state, API client, live events, router, overlays, render
+   RIDEMATE — core: state, API client, live events, router, overlays, render
    ========================================================================== */
 const state = {
   route:'/', params:{}, theme:'light', motion:'full',
@@ -2644,7 +2644,7 @@ function render(){
   let body; try{ body = screen ? screen(params, r) : '<div class="wrap section"><h1>Not found</h1></div>'; }catch(e){ console.error(e); body = '<div class="card card-pad"><b>Something went wrong showing this page.</b><p class="small muted">'+esc(e.message)+'</p></div>'; }
   const html = r.group==='admin' ? adminShell(body, r) : r.group==='app' ? appShell(body, r, params) : publicShell(body, r);
   el('#app').innerHTML = html;
-  document.title = (r.title||'CampusLift') + ' · CampusLift';
+  document.title = (r.title||'RideMate') + ' · RideMate';
   applyTheme(); applyMotion();
   const view = el('#view');
   if(prevRoute!==path && view && state.motion!=='reduced' && !window.__vt) view.classList.add('page-in');
@@ -2661,7 +2661,7 @@ function scrollToId(id){ const n = document.getElementById(id); if(!n) return; w
 
 ;
 /* ==========================================================================
-   CAMPUSLIFT V2.5 — Reusable UI helpers (design-system components)
+   RIDEMATE V2.5 — Reusable UI helpers (design-system components)
    ========================================================================== */
 
 /* action registries: A2 = click actions, A2c = change actions (inputs/selects with data-action) */
@@ -2752,7 +2752,7 @@ function demoTag(text){ return '<span class="badge badge-amber">'+icon('info')+e
 
 ;
 /* ==========================================================================
-   CAMPUSLIFT — Stylised vector map renderer (no network, no map vendor)
+   RIDEMATE — Stylised vector map renderer (no network, no map vendor)
    ========================================================================== */
 function mulberry32(a){
   return function(){
@@ -2902,9 +2902,9 @@ const MAP_POINTS = {
 
 ;
 /* ==========================================================================
-   CAMPUSLIFT — page shells: public site, student app, staff console
+   RIDEMATE — page shells: public site, student app, staff console
    ========================================================================== */
-function brandLink(href){ return '<a href="'+href+'" class="brand" aria-label="CampusLift home"><span class="brand-mark">'+icon('route')+'</span><span>CampusLift</span></a>'; }
+function brandLink(href){ return '<a href="'+href+'" class="brand" aria-label="RideMate home"><span class="brand-mark">'+icon('route')+'</span><span>RideMate</span></a>'; }
 function themeButton(){ return '<button class="icon-btn" data-theme-btn data-action="toggle-theme" aria-label="'+(state.theme==='light'?'Switch to dark theme':'Switch to light theme')+'">'+icon(state.theme==='light'?'moon':'sun')+'</button>'; }
 function publicLinks(){ return [['roles','Get started'],['story','How it works'],['safety','Safety'],['faq','FAQs']]; }
 function offlineBanner(){
@@ -2944,12 +2944,12 @@ function footerHTML(){
   return '<footer class="site-footer"><div class="wrap"><div class="footer-grid footer-grid-5">'
     + '<div class="stack gap-16 footer-brand">'+brandLink('#/')
     +   '<p class="small" style="max-width:36ch;color:rgba(255,255,255,.66)">Verified students sharing the seat on a journey they are already making — to '+esc(s.campus||'campus')+' and back.</p>'
-    +   '<div class="footer-note">'+icon('info')+'<span>CampusLift is a technology platform that connects students. It does not provide transport, employ drivers or hold ride payments.</span></div></div>'
+    +   '<div class="footer-note">'+icon('info')+'<span>RideMate is a technology platform that connects students. It does not provide transport, employ drivers or hold ride payments.</span></div></div>'
     + col('Product',[['#/join?mode=signup&role=rider','Find a seat'],['#/join?mode=signup&role=driver','Offer a ride'],['#/commute','Daily Commute'],['#/zones','Pickup points']])
     + col('Safety',[['#/policies?tab=safety','Safety rules'],['#/policies?tab=community','Community guidelines'],['#/safety','Safety Centre'],['#/policies?tab=grievance','Report an issue']])
     + col('Legal',[['#/policies?tab=terms','Terms of use'],['#/policies?tab=ride','Ride terms'],['#/policies?tab=privacy','Privacy'],['#/policies?tab=payments','Payments & refunds'],['#/policies?tab=grievance','Grievance officer']])
     + col('Contact',[['#/support','Help centre'],['#/policies?tab=grievance','Report a problem'],['#/join?mode=login','Log in']].concat(state.me && state.me.role==='admin' ? [['#/admin','Staff console']] : []))
-    + '</div><div class="footer-bottom"><span>© '+new Date().getFullYear()+' CampusLift · '+esc(s.city||'')+'</span><span class="row gap-16 wrap-flex"><span>Emergency: '+esc(s.emergency||'112')+'</span>'+(s.womenHelpline?'<span>Women helpline: '+esc(s.womenHelpline)+'</span>':'')+'</span></div>'
+    + '</div><div class="footer-bottom"><span>© '+new Date().getFullYear()+' RideMate · '+esc(s.city||'')+'</span><span class="row gap-16 wrap-flex"><span>Emergency: '+esc(s.emergency||'112')+'</span>'+(s.womenHelpline?'<span>Women helpline: '+esc(s.womenHelpline)+'</span>':'')+'</span></div>'
     + '</div></footer>';
 }
 
@@ -3011,8 +3011,8 @@ function appShell(body, r){
     + '<div class="pop-wrap"><button class="avatar avatar-btn" data-action="toggle-pop" data-pop="user" aria-haspopup="true" aria-expanded="false" aria-label="Account menu">'+esc(state.me.initials)+'</button>'
     +   '<div class="popover popover-sm" data-pop-panel="user" role="region" aria-label="Account menu">'+userPopover()+'</div></div>'
     + '</div></header>';
-  const verifyBar = (!state.me.emailVerified && state.settings.smtp) ? '<div class="banner-demo"><div class="wrap wrap-wide"><span class="badge badge-amber">'+icon('mail')+'Verify email</span><span class="small">Confirm your college email to book and offer rides.</span><button class="btn btn-sm btn-outline" data-action="verify-email-open">Enter code</button></div></div>' : '';
-  const foot = '<footer class="app-foot"><div class="wrap wrap-wide row between wrap-flex"><span class="tiny muted">© '+new Date().getFullYear()+' CampusLift · '+esc(state.settings.campus||'')+' · Emergency '+esc(state.settings.emergency||'112')+'</span>'
+  const verifyBar = (!state.me.emailVerified && state.settings.smtp) ? '<div class="banner-demo"><div class="wrap wrap-wide"><span class="badge badge-amber">'+icon('mail')+'Verify email</span><span class="small">Confirm your email to book and offer rides.</span><button class="btn btn-sm btn-outline" data-action="verify-email-open">Enter code</button></div></div>' : '';
+  const foot = '<footer class="app-foot"><div class="wrap wrap-wide row between wrap-flex"><span class="tiny muted">© '+new Date().getFullYear()+' RideMate · '+esc(state.settings.campus||'')+' · Emergency '+esc(state.settings.emergency||'112')+'</span>'
     + '<span class="row gap-16 tiny"><a class="link" href="#/policies?tab=privacy">Privacy</a><a class="link" href="#/policies?tab=terms">Terms</a><a class="link" href="#/support">Support</a><a class="link" href="#/safety">Safety</a></span></div></footer>';
   return '<div class="app-shell'+(collapsed?' is-collapsed':'')+'">'+sidebarHTML(r)+'<div class="app-main">'+topbar+offlineBanner()+ridesPausedBanner()+verifyBar
     + '<main id="view" tabindex="-1" class="has-mobile-nav"><div class="wrap wrap-wide view-in">'+body+'</div></main>'+foot+'</div></div>'+mobileNav(r.nav);
@@ -3034,7 +3034,7 @@ function openMoreSheet(){
 function adminShell(body, r){
   const A = state.admin || {stats:{}}; const st = A.stats||{};
   const badge = {drivers:st.pendingDrivers, safety:st.openReports, support:st.openTickets};
-  const side = '<aside class="sidebar sidebar-dark admin-side" aria-label="Staff navigation"><div class="sb-top"><a href="#/admin" class="brand"><span class="brand-mark">'+icon('route')+'</span><span>CampusLift <small class="staff-tag">Staff</small></span></a></div>'
+  const side = '<aside class="sidebar sidebar-dark admin-side" aria-label="Staff navigation"><div class="sb-top"><a href="#/admin" class="brand"><span class="brand-mark">'+icon('route')+'</span><span>RideMate <small class="staff-tag">Staff</small></span></a></div>'
     + '<div class="sb-scroll"><div class="sb-group"><div class="sb-items">'+adminPages().map(([k,l,i])=>'<a class="sb-item'+(r.nav===k?' is-active':'')+'" href="#/admin'+(k==='overview'?'':'/'+k)+'" '+(r.nav===k?'aria-current="page"':'')+'>'+icon(i)+'<span class="sb-lbl">'+esc(l)+'</span>'+(badge[k]?'<span class="sb-badge">'+badge[k]+'</span>':'')+'</a>').join('')+'</div></div></div>'
     + '<a href="#/app" class="sb-user"><span class="avatar" style="background:var(--teal);color:#062421">'+icon('arrow-left','','style="width:16px;height:16px"')+'</span><span class="sb-user-t"><b>Back to the app</b><small>'+esc(state.me.name)+'</small></span></a></aside>';
   const title = (ADMIN_PAGES.find(p=>p[0]===r.nav)||[])[1]||'Admin';
@@ -3061,7 +3061,7 @@ function bindHeader(){
 
 ;
 /* ==========================================================================
-   CAMPUSLIFT — sign up / log in / verify / reset, and the policy pages
+   RIDEMATE — sign up / log in / verify / reset, and the policy pages
    ========================================================================== */
 const auth = { mode:'signup', role:'', step:'form', email:'', err:'' };
 
@@ -3075,7 +3075,7 @@ function JoinScreen(params){
     + '<ul class="join-points">'+['Verified students only, 18+','Approved pickup points on the driver’s route','₹'+((state.settings||{}).ratePerKm||3)+' per km, paid in cash','Ride code to accept + helmet check every ride','No phone numbers shared — chat in the app'].map(x=>'<li>'+icon('check-circle')+esc(x)+'</li>').join('')+'</ul></div></aside>';
   let form = '';
   if(mode==='signup' && !role){
-    form = '<h1 class="join-h">How will you use CampusLift?</h1><p class="small muted" style="margin-bottom:18px">You can do both later — this just decides where we take you first.</p>'
+    form = '<h1 class="join-h">How will you use RideMate?</h1><p class="small muted" style="margin-bottom:18px">You can do both later — this just decides where we take you first.</p>'
       + '<div class="role-pick">'
       + '<a class="role-card" href="#/join?mode=signup&role=rider" data-tilt><span class="feature-ico">'+icon('search')+'</span><b>Find a seat</b><span class="small muted">Ride with a verified student who is already going your way.</span>'+icon('arrow-right','rc-go')+'</a>'
       + '<a class="role-card is-primary" href="#/join?mode=signup&role=driver" data-tilt><span class="feature-ico">'+icon('plus-circle')+'</span><b>Offer a ride</b><span class="small" style="opacity:.75">Share the empty seat on a trip you already make, and split the petrol.</span>'+icon('arrow-right','rc-go')+'</a>'
@@ -3087,7 +3087,7 @@ function JoinScreen(params){
       + '<p class="small muted" style="margin-bottom:16px">'+(role==='driver'?'After sign-up you will add your vehicle and documents for a quick campus review.':'After sign-up you can search rides on your route straight away.')+'</p>'
       + '<form data-form="signup" class="stack gap-12" novalidate><input type="hidden" name="role" value="'+role+'">'
       + field('name','Full name','text','autocomplete="name" required minlength="2"')
-      + field('email','College email','email','autocomplete="email" required', dom ? 'Use your @'+esc(dom)+' address.' : 'Use your college email address.')
+      + field('email','Email','email','autocomplete="email" required', dom ? 'Use your @'+esc(dom)+' address.' : 'Any email address works.')
       + field('password','Password','password','autocomplete="new-password" required minlength="8"','At least 8 characters.')
       + '<div class="g-2 grid" style="gap:12px">'+field('phone','Mobile (optional)','tel','autocomplete="tel"','Never shown to other students.')+field('college','College','text','value="'+esc(s.campus||'')+'"')+'</div>'
       + checkField('adult','I am 18 or older and a currently enrolled student.')
@@ -3095,9 +3095,9 @@ function JoinScreen(params){
       + '<button class="btn btn-primary btn-lg btn-block" type="submit">'+icon('user')+'Create account</button>'
       + '</form><p class="small" style="margin-top:16px">Already have an account? <a class="link" href="#/join?mode=login">Log in</a></p>';
   } else if(mode==='login'){
-    form = '<h1 class="join-h">Welcome back</h1><p class="small muted" style="margin-bottom:16px">Log in with your college email.</p>'
+    form = '<h1 class="join-h">Welcome back</h1><p class="small muted" style="margin-bottom:16px">Log in with your email.</p>'
       + '<form data-form="login" class="stack gap-12" novalidate><input type="hidden" name="next" value="'+esc(params.next||'')+'">'
-      + field('email','College email','email','autocomplete="email" required')
+      + field('email','Email','email','autocomplete="email" required')
       + field('password','Password','password','autocomplete="current-password" required')
       + '<div class="between"><label class="row gap-8 small"><input type="checkbox" checked disabled> Keep me signed in</label><a class="link small" href="#/join?mode=forgot">Forgot password?</a></div>'
       + '<button class="btn btn-primary btn-lg btn-block" type="submit">'+icon('log-in')+'Log in</button></form>'
@@ -3107,7 +3107,7 @@ function JoinScreen(params){
     form = '<h1 class="join-h">Reset your password</h1>'
       + (s.smtp ? (sent
           ? '<p class="small muted" style="margin-bottom:16px">We emailed a 6-digit code to <b>'+esc(auth.email)+'</b>.</p><form data-form="reset" class="stack gap-12"><input type="hidden" name="email" value="'+esc(auth.email)+'">'+field('code','6-digit code','text','inputmode="numeric" maxlength="6" autocomplete="one-time-code" required')+field('password','New password','password','autocomplete="new-password" minlength="8" required')+'<button class="btn btn-primary btn-block" type="submit">Set new password</button></form>'
-          : '<p class="small muted" style="margin-bottom:16px">Enter your account email and we will send a reset code.</p><form data-form="forgot" class="stack gap-12">'+field('email','College email','email','required')+'<button class="btn btn-primary btn-block" type="submit">Send code</button></form>')
+          : '<p class="small muted" style="margin-bottom:16px">Enter your account email and we will send a reset code.</p><form data-form="forgot" class="stack gap-12">'+field('email','Email','email','required')+'<button class="btn btn-primary btn-block" type="submit">Send code</button></form>')
         : '<div class="banner banner-teal">'+icon('info')+'<span>Ask a campus admin to reset your password from the staff console — you will get a temporary password to log in with, then change it in Settings.</span></div>')
       + '<p class="small" style="margin-top:16px"><a class="link" href="#/join?mode=login">Back to log in</a></p>';
   } else {
@@ -3133,12 +3133,12 @@ function policyContent(){
   const s = state.settings||{};
   const em = s.emergency||'112';
   return {
-    terms:{intro:'The agreement between you and CampusLift, in plain language.', sections:[
-      ['What CampusLift is','A technology platform that connects verified students. A student who is already making a journey offers an unused seat to another student going the same way, and the two share the running cost. CampusLift does not provide transport, does not employ or pay drivers, and does not own, operate or insure the vehicles listed.'],
+    terms:{intro:'The agreement between you and RideMate, in plain language.', sections:[
+      ['What RideMate is','A technology platform that connects verified students. A student who is already making a journey offers an unused seat to another student going the same way, and the two share the running cost. RideMate does not provide transport, does not employ or pay drivers, and does not own, operate or insure the vehicles listed.'],
       ['Who can use it','You must be 18 or older, a currently enrolled student at '+(s.campus||'a participating college')+', and use your own account with your real name. One account per person.'],
       ['Your responsibilities','Keep your details accurate, follow the Safety rules and Community guidelines, confirm the person, the vehicle and the ride code for every booking, and wear a helmet on two-wheelers. Drivers must hold a valid licence, registration and insurance for the vehicle, and comply with traffic law.'],
       ['Suspension','Campus admins can pause or suspend an account for safety reports, fraud, harassment, repeated no-shows or expired documents. You can ask for a review through Support.'],
-      ['Liability','Each driver is responsible for their vehicle, licence and insurance. Use of CampusLift does not replace your own judgement — if something feels wrong, do not start the ride. Mandatory rights under Indian law are not affected.']]},
+      ['Liability','Each driver is responsible for their vehicle, licence and insurance. Use of RideMate does not replace your own judgement — if something feels wrong, do not start the ride. Mandatory rights under Indian law are not affected.']]},
     ride:{intro:'What you agree to each time you book or offer a seat.', sections:[
       ['Who travels','The passenger and the driver named on the booking, on the vehicle shown. No extra passengers.'],
       ['Pickup and drop','The passenger picks one approved pickup point on the driver’s route. The drop is the trip destination unless both agree otherwise in chat.'],
@@ -3157,16 +3157,16 @@ function policyContent(){
     community:{intro:'How every student is expected to behave.', sections:[
       ['Respect','No harassment, threats, discriminatory language or unwanted contact — on the ride or in chat. Block or report from the ride and chat screens.'],
       ['Honesty','Do not misrepresent documents, your college status or a ride you did not take.'],
-      ['Privacy of others','Do not share another student’s location, plate, photos or messages outside CampusLift.'],
+      ['Privacy of others','Do not share another student’s location, plate, photos or messages outside RideMate.'],
       ['Reliability','Turn up on time, and cancel early if plans change.'],
       ['Reporting','Every report gets a case number and a human reviewer. Retaliation for reporting is itself a breach.']]},
     privacy:{intro:'What we collect, why, and your controls.', sections:[
-      ['What we collect','Your account details (name, college email, optional phone, college), emergency contacts you add, vehicle and documents if you drive, trips, bookings, ride chat, ratings, reports and support cases.'],
+      ['What we collect','Your account details (name, email, optional phone, college), emergency contacts you add, vehicle and documents if you drive, trips, bookings, ride chat, ratings, reports and support cases.'],
       ['Who sees what','Other students see your short name, initials, verification, rating and — for drivers — vehicle model and last digits of the plate. Your phone number and email are never shown to other students.'],
       ['Location','Only during an active ride window, only to the other person on that booking (and campus safety if you press SOS). It is cleared when the ride ends.'],
-      ['Documents','Stored privately on the CampusLift server and visible only to you and campus admins. Every admin view is written to the audit log.'],
+      ['Documents','Stored privately on the RideMate server and visible only to you and campus admins. Every admin view is written to the audit log.'],
       ['Your controls','Download all your data or delete your account from Settings & privacy.']]},
-    payments:{intro:'Cash by hand only. CampusLift has no online payments and never takes or holds money.', sections:[
+    payments:{intro:'Cash by hand only. RideMate has no online payments and never takes or holds money.', sections:[
       ['Paying for a ride','After the ride, the passenger hands the fare to the driver in cash and taps “I’ve paid in cash”. The driver confirms they received it, and both get a receipt in the app. There is no UPI, card or wallet payment.'],
       ['If a ride doesn’t happen','Nothing is owed. A cancelled or declined request costs nothing.'],
       ['Fares','₹'+(s.ratePerKm||3)+' per km — a cost share for petrol. Distance is measured from the passenger’s pickup point to the destination. No surge, no hidden fees, no commission.'],
@@ -3199,7 +3199,7 @@ function PoliciesScreen(params){
 
 ;
 /* ==========================================================================
-   CAMPUSLIFT V3 PRO — Cinematic marketing chapters
+   RIDEMATE V3 PRO — Cinematic marketing chapters
    Scroll-scrubbed film hero · marquee · image chapter · product reel ·
    rule counters · film player. Assets are original renders made for this
    build (assets/film, assets/img, assets/shots) — no stock or AI-licensed media.
@@ -3215,7 +3215,7 @@ const CINE_BEATS = [
 ];
 
 function filmHero(){
-  return '<section class="cine" data-cine aria-label="CampusLift introduction and illustrative ride film">'
+  return '<section class="cine" data-cine aria-label="RideMate introduction and illustrative ride film">'
     + '<div class="cine-sticky">'
     +   '<div class="cine-media" aria-hidden="true">'
     +     '<img class="cine-poster" src="'+ASSET+'film/poster.jpg" alt="" decoding="async" fetchpriority="high">'
@@ -3227,13 +3227,13 @@ function filmHero(){
     +     '<div class="cine-copy" data-cine-copy>'
     +       '<div class="row gap-10 wrap-flex cine-badges"><span class="badge badge-glass">'+icon('sparkles')+'VIT-AP · Amaravati</span><span class="badge badge-glass">'+icon('shield-check')+'Verified students · 18+</span></div>'
     +       '<h1 class="cine-h1"><span class="ch-line" data-split-chars>Your campus route.</span><span class="ch-line kinetic-pro" data-split-chars>One shared seat.</span></h1>'
-    +       '<p class="lead cine-lead">CampusLift connects <b>verified students</b> who are already travelling with students who need a seat on the same route. Pick an approved pickup point, see the fare up front, coordinate in-app — never by sharing a phone number.</p>'
+    +       '<p class="lead cine-lead">RideMate connects <b>verified students</b> who are already travelling with students who need a seat on the same route. Pick an approved pickup point, see the fare up front, coordinate in-app — never by sharing a phone number.</p>'
     +       '<div class="row gap-12 wrap-flex cine-ctas">'
     +         '<a href="#/join?mode=signup&role=rider" class="btn btn-lg btn-teal" data-magnetic>'+icon('search')+'Find a seat</a>'
     +         '<a href="#/join?mode=signup&role=driver" class="btn btn-lg btn-ghost-light" data-magnetic>'+icon('plus-circle')+'Offer a ride</a>'
     +         '<button class="btn btn-lg btn-play" data-action="film-open" aria-label="Watch the 10-second illustrative film">'+'<span class="play-ring">'+icon('play')+'</span>Watch the film</button>'
     +       '</div>'
-    +       '<div class="row gap-16 wrap-flex hero-micro cine-micro"><span>'+icon('check-circle')+'College-email sign-up</span><span>'+icon('check-circle')+'Fare shown before you ask</span><span>'+icon('check-circle')+'No phone numbers shared</span></div>'
+    +       '<div class="row gap-16 wrap-flex hero-micro cine-micro"><span>'+icon('check-circle')+'Email sign-up</span><span>'+icon('check-circle')+'Fare shown before you ask</span><span>'+icon('check-circle')+'No phone numbers shared</span></div>'
     +     '</div>'
     +     '<div class="cine-trip" data-cine-trip aria-hidden="true">'
     +       '<div class="ct-row"><span class="avatar avatar-sm avatar-teal">RK</span><div class="grow"><b>Ravi · Pulsar 150</b><small>Verified · 4.9 ★ · 86 rides</small></div><b class="num ct-fare">₹30</b></div>'
@@ -3296,9 +3296,9 @@ function reelSection(){
     +     '<div class="reel-meta"><span class="num" data-reel-count>01 / 0'+REEL.length+'</span><div class="reel-bar"><i data-reel-bar></i></div><a href="#/join?mode=signup" class="btn btn-outline btn-sm">'+icon('user')+'Create your account</a></div></div>'
     +   '<div class="reel-viewport"><div class="reel-track" data-reel-track>'
     +     REEL.map((r,i)=>'<article class="reel-card" data-reel-card>'
-            + '<a class="device" href="#'+r.to+'" data-tilt aria-label="Open '+esc(r.tag)+' "><span class="device-screen"><span class="device-status" aria-hidden="true"><b>8:00</b><span class="device-island"></span><i></i></span><img src="'+ASSET+'shots/'+r.img+'.webp" alt="Screenshot of the CampusLift '+esc(r.tag)+' screen with fictional demo data" loading="lazy" decoding="async" width="390" height="844"></span><span class="device-glare"></span></a>'
+            + '<a class="device" href="#'+r.to+'" data-tilt aria-label="Open '+esc(r.tag)+' "><span class="device-screen"><span class="device-status" aria-hidden="true"><b>8:00</b><span class="device-island"></span><i></i></span><img src="'+ASSET+'shots/'+r.img+'.webp" alt="Screenshot of the RideMate '+esc(r.tag)+' screen with fictional demo data" loading="lazy" decoding="async" width="390" height="844"></span><span class="device-glare"></span></a>'
             + '<div class="reel-cap"><span class="badge badge-outline">'+String(i+1).padStart(2,'0')+' · '+esc(r.tag)+'</span><h3>'+esc(r.t)+'</h3><p>'+esc(r.d)+'</p></div></article>').join('')
-    +     '<article class="reel-card is-desk" data-reel-card><div class="laptop" data-tilt><span class="laptop-bar"><i></i><i></i><i></i><em>campuslift · staff console</em></span><img src="'+ASSET+'shots/d-admin.webp" alt="Screenshot of the CampusLift staff console overview with fictional data" loading="lazy" decoding="async"></div>'
+    +     '<article class="reel-card is-desk" data-reel-card><div class="laptop" data-tilt><span class="laptop-bar"><i></i><i></i><i></i><em>ridemate · staff console</em></span><img src="'+ASSET+'shots/d-admin.webp" alt="Screenshot of the RideMate staff console overview with fictional data" loading="lazy" decoding="async"></div>'
             + '<div class="reel-cap"><span class="badge badge-navy">Behind the scenes</span><h3>A console with an audit trail</h3><p>Driver document reviews, SOS and safety cases, support replies, pickup zones and a pause switch — all audit-logged.</p></div></article>'
     +   '</div></div>'
     + '</div></section>';
@@ -3324,7 +3324,7 @@ function filmBand(){
   return '<section class="section-tight"><div class="wrap"><div class="film-band reveal clip-reveal">'
     + '<img class="fb-img" src="'+ASSET+'img/still-route.webp" alt="" loading="lazy" data-speed="-0.06">'
     + '<div class="fb-copy"><span class="eyebrow" style="color:var(--teal)">Ten seconds · no sound</span><h2 style="color:#fff">Watch one ride, from 7:58 to the campus gate.</h2>'
-    +   '<p style="color:rgba(255,255,255,.75);max-width:46ch">An original 3D film rendered for CampusLift. Captions describe every step; the route and people are illustrative.</p>'
+    +   '<p style="color:rgba(255,255,255,.75);max-width:46ch">An original 3D film rendered for RideMate. Captions describe every step; the route and people are illustrative.</p>'
     +   '<button class="btn btn-lg btn-white" data-action="film-open" data-magnetic><span class="play-ring dark">'+icon('play')+'</span>Play the film</button></div>'
     + '</div></div></section>';
 }
@@ -3342,7 +3342,7 @@ function openFilmPlayer(){
     +   '<span class="num tiny fp-time" id="fp-time">0:00 / 0:10</span>'
     +   '<button class="btn btn-ghost btn-sm" data-action="film-cc" aria-pressed="true">CC</button></div>'
     + '<p class="tiny muted" id="fp-desc">Synthetic illustration made for this prototype. It does not show real students, a real route or live data.</p>'
-    + '</div>', {label:'CampusLift film player', wide:true, bare:true});
+    + '</div>', {label:'RideMate film player', wide:true, bare:true});
   setTimeout(bindFilmPlayer, 30);
 }
 function bindFilmPlayer(){
@@ -3396,14 +3396,14 @@ function clipSection(){
 
 ;
 /* ==========================================================================
-   CAMPUSLIFT V2.5 — Public marketing home (13-part narrative)
+   RIDEMATE V2.5 — Public marketing home (13-part narrative)
    1 announce · 2 nav · 3 hero · 4 trust strip · 5 try-it · 6 six-stage story
    7 bento + tabs · 8 safety chapter · 9 product preview · 10 FAQ · 11 CTA · 12 footer
    ========================================================================== */
 function trustStrip(){
   const items = [
     ['user','18+ students only','No age bypass'],
-    ['graduation-cap','Verified college email','Allow-listed domains'],
+    ['graduation-cap','Verified email','One account per email'],
     ['clipboard-check','Document-checked drivers','Licence · RC · insurance · PUC'],
     ['pin','Admin-approved pickup pins','Unsafe stops cannot exist'],
     ['clock','Location only in the ride window','Ends at completion'],
@@ -3470,7 +3470,7 @@ function storySection(){
     +   '<div class="story-intro reveal"><span class="eyebrow">How it works</span><h2 data-split>One ride, six stages.</h2>'
     +     '<p class="lead" style="max-width:58ch">Verified students, a pickup point you choose, and coordination that lives inside the ride. Scroll to follow a single illustrative trip — the map stays put and the card updates.</p></div>'
     +   '<ol class="three-ideas reveal">'
-    +     '<li><span class="num">1</span><b>Verified students</b><small>College email, 18+ check, drivers add documents.</small></li>'
+    +     '<li><span class="num">1</span><b>Verified students</b><small>Email sign-up, 18+ check, drivers add documents.</small></li>'
     +     '<li><span class="num">2</span><b>Choose a pickup point</b><small>Approved pins on the driver’s own route.</small></li>'
     +     '<li><span class="num">3</span><b>Ride-specific coordination</b><small>Chat, ride code and location only for this booking.</small></li></ol>'
     +   '<div class="story-grid">'
@@ -3518,13 +3518,13 @@ function safetyRow(ic, title, body){
 
 /* ---------- FAQ + CTA ---------- */
 const HOME_FAQS = [
-  {q:'Who can use CampusLift?', a:'Students aged 18 or over who sign up with their college email. Drivers also add their vehicle and upload their licence, RC and insurance for a campus admin to review.'},
+  {q:'Who can use RideMate?', a:'Students aged 18 or over who sign up with their email. Drivers also add their vehicle and upload their licence, RC and insurance for a campus admin to review.'},
   {q:'How does a booking work?', a:'Search trips on your route, pick one of the driver’s approved pickup points and send a request. You get a 4-digit ride code on your booking straight away — give it to the driver, who types it to accept. Fare is ₹3 per km, paid in cash by hand.'},
-  {q:'How much does it cost?', a:'₹3 per km, from your pickup point to the destination. You see your exact fare before you request, and you pay the driver in cash, by hand, after the ride. There are no online payments and CampusLift charges no commission.'},
+  {q:'How much does it cost?', a:'₹3 per km, from your pickup point to the destination. You see your exact fare before you request, and you pay the driver in cash, by hand, after the ride. There are no online payments and RideMate charges no commission.'},
   {q:'When is my location shared?', a:'Only during your ride window — from a few minutes before pickup until the ride is completed or cancelled — and only with the other student on that booking, or campus safety if you press SOS.'},
   {q:'What happens in an emergency?', a:'Call 112 first. On the ride screen, hold SOS for two seconds: campus safety staff get a case with your location, and you can send your live trip to an emergency contact.'},
   {q:'Can I cancel?', a:'Yes, either side can cancel before the ride starts. Nothing is owed for a ride that did not happen.'},
-  {q:'Is this a taxi service?', a:'No. CampusLift is a technology platform that connects students who are already travelling the same way. It does not provide transport or employ drivers.'}
+  {q:'Is this a taxi service?', a:'No. RideMate is a technology platform that connects students who are already travelling the same way. It does not provide transport or employ drivers.'}
 ];
 function faqSection(){
   const all = HOME_FAQS;
@@ -3542,7 +3542,7 @@ function finalCta(){
   return '<section class="section"><div class="wrap"><div class="cta-panel cta-pro reveal clip-reveal"><img class="cta-img" src="'+ASSET+'img/still-campus.webp" alt="" loading="lazy" data-speed="-0.07">'
     + '<svg class="cta-contours" viewBox="0 0 800 300" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor"><path d="M-10 220C120 170 240 270 380 220S620 130 810 190"/><path d="M-10 250C124 202 246 298 384 250S624 164 810 222"/><path d="M-10 90C100 50 250 130 390 80S630 20 810 70"/></g></svg>'
     + '<div class="stack gap-12" style="max-width:54ch;position:relative"><h2 data-split>Same route? Share the seat.</h2>'
-    +   '<p class="lead" style="color:rgba(255,255,255,.8)">Sign up with your college email in under a minute. Find a seat on a trip that is already happening — or share the empty seat on yours.</p></div>'
+    +   '<p class="lead" style="color:rgba(255,255,255,.8)">Sign up with your email in under a minute. Find a seat on a trip that is already happening — or share the empty seat on yours.</p></div>'
     + '<div class="row gap-12 wrap-flex" style="position:relative"><a href="#/join?mode=signup&role=rider" class="btn btn-lg btn-white" data-magnetic>'+icon('search')+'Find a seat</a><a href="#/join?mode=signup&role=driver" class="btn btn-lg btn-ghost-light">'+icon('plus-circle')+'Offer a ride</a></div>'
     + '</div></div></section>';
 }
@@ -3557,13 +3557,13 @@ function rolesSection(){
     + '<div class="roles-grid">'
     + '<a class="role-big reveal" href="#/join?mode=signup&role=rider" data-tilt><img src="assets/clips/poster-1.webp" alt="A student waiting at a pickup point with a helmet in hand" loading="lazy"><div class="rb-copy"><span class="badge badge-glass">Rider</span><h3>Find a seat</h3><p>Find a verified student already riding your route. Pick a pin on their route, see the time and the full fare, and request the seat.</p><span class="btn btn-white">'+icon('search')+'Find a seat</span></div></a>'
     + '<a class="role-big reveal reveal-d1" href="#/join?mode=signup&role=driver" data-tilt><img src="assets/clips/poster-2.webp" alt="Two students riding a motorcycle past a sunlit wall" loading="lazy"><div class="rb-copy"><span class="badge badge-glass">Driver</span><h3>Offer a ride</h3><p>Post the trip you already make. Choose approved pickup points on your route, accept who you ride with, and split the petrol.</p><span class="btn btn-teal">'+icon('plus-circle')+'Offer a ride</span></div></a>'
-    + '</div>' + (state.me ? '' : '<p class="small center" style="margin-top:16px">Already on CampusLift? <a class="link" href="#/join?mode=login">Log in</a></p>') + '</div></section>';
+    + '</div>' + (state.me ? '' : '<p class="small center" style="margin-top:16px">Already on RideMate? <a class="link" href="#/join?mode=login">Log in</a></p>') + '</div></section>';
 }
 function liveBand(){
   const s = homeStats;
   return '<section class="live-band"><div class="wrap live-grid">'
     + [['openTrips','Open trips right now'],['students','Students signed up'],['completed','Rides completed'],['zonesN','Approved pickup points']].map(([k,l])=>'<div class="live-stat reveal"><b class="num" data-live="'+k+'">'+(k==='zonesN'?(s.zones||[]).length:(s[k]||0))+'</b><span>'+l+'</span></div>').join('')
-    + '</div><p class="wrap tiny live-note">Live from the CampusLift database — no rounding, no made-up numbers.</p></section>';
+    + '</div><p class="wrap tiny live-note">Live from the RideMate database — no rounding, no made-up numbers.</p></section>';
 }
 function updateHomeLive(){
   const s = homeStats; els('[data-live]').forEach(n=>{ const k = n.getAttribute('data-live'); const v = k==='zonesN' ? (s.zones||[]).length : (s[k]||0); n.textContent = v; });
@@ -3645,7 +3645,7 @@ window.addEventListener('resize', ()=>positionTabs());
 
 ;
 /* ==========================================================================
-   CAMPUSLIFT — student app screens (all data comes from the server)
+   RIDEMATE — student app screens (all data comes from the server)
    ========================================================================== */
 const STATUS = {
   requested:['Request sent','amber','clock'], accepted:['Accepted','teal','check-circle'], arrived:['Driver arrived','teal','pin'], riding:['Ride in progress','teal','navigation'],
@@ -3704,7 +3704,7 @@ function DashboardScreen(){
       + '<div class="row gap-8 wrap-flex" style="margin-top:14px"><a class="btn btn-primary btn-sm" href="#/ride?id='+next.id+'">'+icon('route')+'Open ride</a>'+(next.chatOpen?'<a class="btn btn-outline btn-sm" href="#/messages?id='+next.id+'">'+icon('message')+'Chat'+(next.unread?' ('+next.unread+')':'')+'</a>':'')+'</div></div></section>'
     : '<section class="card card-pad reveal">'+emptyState('route','No upcoming rides','Search for a seat on a trip that is already happening, or offer yours.','<a class="btn btn-primary btn-sm" href="#/find">Find a ride</a><a class="btn btn-outline btn-sm" href="#/offer">Offer a ride</a>')+'</section>';
   const reqCard = reqs.length ? panelCard('Seat requests waiting for you', reqs.slice(0,4).map(rideRow).join('')+(reqs.length>4?'<a class="link small" href="#/trips">See all '+reqs.length+'</a>':''), {badge:'<span class="badge badge-amber">'+reqs.length+'</span>', flush:false, cls:'reveal'}) : '';
-  const impact = '<section class="card impact-card reveal" data-widget="impact"><div class="panel-head"><b>Your CampusLift so far</b><span class="badge badge-outline">From your completed rides</span></div><div class="card-pad"><div class="kpis">'
+  const impact = '<section class="card impact-card reveal" data-widget="impact"><div class="panel-head"><b>Your RideMate so far</b><span class="badge badge-outline">From your completed rides</span></div><div class="card-pad"><div class="kpis">'
     + kpi(done.length,'Rides completed') + kpi(done.filter(b=>b.role==='driver').length,'As driver') + kpi(done.filter(b=>b.role==='passenger').length,'As passenger') + kpi('₹'+shared,'Cost shared')
     + '</div><p class="tiny muted" style="margin-top:10px">'+(me.rating?'Your rating: '+me.rating.toFixed(1)+' ★ from '+me.ratings+' ratings.':'Ratings appear after your first completed ride.')+'</p></div></section>';
   const cm = me.commute||{};
@@ -3866,7 +3866,7 @@ function RideScreen(params){
     else if(['accepted','arrived'].includes(b.status)) primary = '<div class="otp-show"><span class="m-lbl">Your ride code · verified ✓</span><div class="otp-digits">'+String(b.otp||'').split('').map(d=>'<span class="num">'+esc(d)+'</span>').join('')+'</div>'
       + (b.status==='arrived' ? '<div class="checklist small">'+['Plate ends in '+(b.plate?b.plate.slice(-4):'— (see vehicle)'),'Vehicle: '+(b.vehicle||'as listed'),'Person: '+(o.name||'your driver'),'Helmet on before you sit'].map(x=>'<div>'+icon('check-circle')+esc(x)+'</div>').join('')+'</div>' : '<p class="tiny muted">'+esc(o.first||'Your driver')+' accepted with this code. At pickup, check the plate and helmet before you sit.</p>')+'</div>';
     else if(b.status==='riding') primary = '<p class="small ink-2">Enjoy the ride. Your trip can be shared with a trusted contact below.</p>';
-    else if(b.status==='completed') primary = b.paid==='unpaid' ? '<div class="pay-box"><b>Pay '+esc(o.first||'your driver')+' '+inr(b.fare)+' in cash</b><p class="tiny muted">'+(b.km?'~'+b.km+' km × ₹'+rate()+'/km. ':'')+'Hand the cash to the driver. CampusLift has no online payments.</p><div class="row gap-8 wrap-flex">'
+    else if(b.status==='completed') primary = b.paid==='unpaid' ? '<div class="pay-box"><b>Pay '+esc(o.first||'your driver')+' '+inr(b.fare)+' in cash</b><p class="tiny muted">'+(b.km?'~'+b.km+' km × ₹'+rate()+'/km. ':'')+'Hand the cash to the driver. RideMate has no online payments.</p><div class="row gap-8 wrap-flex">'
         + '<button class="btn btn-primary" data-action="bk-paid" data-id="'+b.id+'" data-method="cash">'+icon('check')+'I’ve paid '+inr(b.fare)+' in cash</button></div></div>'
       : '<div class="banner banner-teal">'+icon('check-circle')+'<span>'+(b.paid==='confirmed'?'Payment confirmed by the driver.':b.paid==='disputed'?'The driver reported this payment as not received. Support will contact you.':'You marked this ride as paid. Waiting for the driver to confirm.')+'</span></div>';
   }
@@ -4043,13 +4043,13 @@ function SettingsScreen(){
     + '<div class="field"><label for="st-motion">Motion</label><select class="select" id="st-motion" data-change="pref-motion">'+[['system','Match my device'],['full','Full motion'],['reduced','Reduced motion']].map(([k,l])=>'<option value="'+k+'" '+(prefs.motion===k?'selected':'')+'>'+l+'</option>').join('')+'</select></div>'
     + '<div class="field"><label for="st-text">Text size</label><select class="select" id="st-text" data-change="pref-text">'+[[1,'Default'],[1.1,'Large'],[1.2,'Larger']].map(([k,l])=>'<option value="'+k+'" '+(+prefs.textScale===k?'selected':'')+'>'+l+'</option>').join('')+'</select></div></section>'
     + '<form data-form="password" class="card card-pad stack gap-12 reveal"><h3>Change password</h3>'+field('old','Current password','password','autocomplete="current-password" required')+field('password','New password','password','autocomplete="new-password" minlength="8" required')+'<div><button class="btn btn-primary" type="submit">Update password</button></div></form>'
-    + '<section class="card card-pad stack gap-10 reveal"><h3>Your data</h3><p class="small muted">Download everything CampusLift stores about you as a JSON file.</p><div><a class="btn btn-outline" href="/api/export" download>'+icon('download')+'Download my data</a></div></section>'
+    + '<section class="card card-pad stack gap-10 reveal"><h3>Your data</h3><p class="small muted">Download everything RideMate stores about you as a JSON file.</p><div><a class="btn btn-outline" href="/api/export" download>'+icon('download')+'Download my data</a></div></section>'
     + '<section class="card card-pad stack gap-10 reveal danger-zone"><h3>Delete account</h3><p class="small muted">Permanently removes your profile, trips, bookings, chats and documents. Active rides must be finished first.</p><div class="row gap-8"><button class="btn btn-danger" data-action="delete-account">'+icon('trash')+'Delete my account</button><button class="btn btn-ghost" data-action="logout">'+icon('log-out')+'Log out</button></div></section></div>';
 }
 
 ;
 /* ==========================================================================
-   CAMPUSLIFT — staff console (role: admin)
+   RIDEMATE — staff console (role: admin)
    ========================================================================== */
 const DOC_LABEL = {licence:'Licence', rc:'RC', insurance:'Insurance', puc:'PUC', college_id:'College ID'};
 function AdminScreen(params, r){
@@ -4063,7 +4063,7 @@ function adOverview(A){
   const tiles = [['Students',s.users,'users','/admin/users'],['Approved drivers',s.drivers,'shield-check','/admin/drivers'],['Driver reviews waiting',s.pendingDrivers,'clock','/admin/drivers'],['Open trips',s.openTrips,'route','/admin/rides'],
     ['Rides in progress',s.activeRides,'navigation','/admin/rides'],['Completed rides',s.completed,'check-circle','/admin/rides'],['Open safety cases',s.openReports,'alert-triangle','/admin/safety'],['Open support cases',s.openTickets,'headphones','/admin/support']];
   const sos = A.reports.filter(x=>x.kind==='sos' && x.status!=='closed');
-  return adHead('Operations overview','Live from your CampusLift database.', '<a class="btn btn-outline btn-sm" href="/api/admin/export">'+icon('download')+'Rides CSV</a>'+(A.isOwner?'<button class="btn btn-primary btn-sm" data-action="ad-broadcast">'+icon('megaphone')+'Broadcast</button>':''))
+  return adHead('Operations overview','Live from your RideMate database.', '<a class="btn btn-outline btn-sm" href="/api/admin/export">'+icon('download')+'Rides CSV</a>'+(A.isOwner?'<button class="btn btn-primary btn-sm" data-action="ad-broadcast">'+icon('megaphone')+'Broadcast</button>':''))
     + (sos.length ? '<div class="banner banner-danger">'+icon('alert-triangle')+'<span><b>'+sos.length+' open SOS case'+(sos.length>1?'s':'')+'.</b> <a class="link" href="#/admin/safety">Open the safety queue</a></span></div>' : '')
     + '<div class="ad-tiles">'+tiles.map(([l,v,i,h])=>'<a class="card card-pad ad-tile" href="#'+h+'"><span class="lr-ico">'+icon(i)+'</span><b class="num" data-count="'+v+'">'+v+'</b><span class="small muted">'+esc(l)+'</span></a>').join('')+'</div>'
     + '<div class="grid g-2" style="gap:16px;margin-top:16px"><section class="card"><div class="panel-head"><b>Ride operations</b>'+(state.settings.ridesEnabled?'<span class="badge badge-verified">ON</span>':'<span class="badge badge-amber">Paused</span>')+'</div><div class="card-pad"><p class="small muted">Pausing stops new trips, requests and acceptances instantly. Rides already in progress can finish.</p>'+(A.isOwner?'<button class="btn '+(state.settings.ridesEnabled?'btn-danger':'btn-primary')+'" data-action="ad-rides-toggle">'+icon(state.settings.ridesEnabled?'pause':'play')+(state.settings.ridesEnabled?'Pause all ride operations':'Resume ride operations')+'</button>':'<p class="tiny muted">'+icon('lock')+' Only the owner can pause or resume rides.</p>')+'</div></section>'
@@ -4105,7 +4105,7 @@ function adUsers(A, params){
   const q = (params.q||'').toLowerCase(); const list = A.users.filter(u=>!q || (u.name+' '+u.email+' '+u.college).toLowerCase().includes(q));
   const staff = A.users.filter(u=>u.role==='admin');
   const staffPanel = A.isOwner ? '<section class="card card-pad stack gap-10 staff-panel" style="margin-bottom:16px"><div><h3>Staff access</h3><p class="small muted">Only you (the owner) can give or remove staff access. Staff can review drivers, handle safety and support cases, manage users and zones — but not settings, fares, the pause switch, staff access or the audit log.</p></div>'
-    + '<form data-form="ad-staff" class="row gap-8 wrap-flex"><input class="input" name="email" type="email" required placeholder="Their CampusLift account email" aria-label="Email of the account to make staff" style="max-width:340px"><button class="btn btn-primary" type="submit">'+icon('shield-check')+'Give staff access</button></form>'
+    + '<form data-form="ad-staff" class="row gap-8 wrap-flex"><input class="input" name="email" type="email" required placeholder="Their RideMate account email" aria-label="Email of the account to make staff" style="max-width:340px"><button class="btn btn-primary" type="submit">'+icon('shield-check')+'Give staff access</button></form>'
     + '<div class="stack gap-6">'+staff.map(u=>'<div class="list-row"><div class="grow"><b class="small">'+esc(u.name)+'</b> <span class="tiny muted">'+esc(u.email)+'</span></div>'+(u.isOwner?'<span class="badge badge-navy">Owner · you</span>':'<span class="badge badge-teal">Staff</span><button class="btn btn-ghost btn-sm" data-action="ad-user" data-id="'+u.id+'" data-a="remove-staff">Remove staff access</button>')+'</div>').join('')+'</div></section>' : '';
   return adHead('Users', A.users.length+' accounts.') + staffPanel
     + '<form data-form="ad-usersearch" class="row gap-8" style="margin-bottom:12px"><input class="input" name="q" placeholder="Search name, email or college" value="'+esc(params.q||'')+'" aria-label="Search users"><button class="btn btn-outline" type="submit">'+icon('search')+'</button></form>'
@@ -4157,7 +4157,7 @@ function adAudit(A){
 
 ;
 /* ==========================================================================
-   CAMPUSLIFT V3 PRO — Motion engine
+   RIDEMATE V3 PRO — Motion engine
    One rAF scroll loop (transform/opacity only), scroll-scrubbed film canvas,
    pinned horizontal reel, parallax, split-text reveals, spotlight + tilt +
    magnetic + ripple micro-interactions, view transitions, keyboard shortcuts.
@@ -4531,7 +4531,7 @@ function kerbTick(vw, vh){
 
 ;
 /* ==========================================================================
-   CAMPUSLIFT — actions, forms, live location, SOS, maps and boot
+   RIDEMATE — actions, forms, live location, SOS, maps and boot
    ========================================================================== */
 function formData(form){
   const o = {};
@@ -4545,7 +4545,7 @@ function formData(form){
 }
 const FORMS = {
   async signup(d){ const r = await api('/api/auth/signup', d); if(r.needVerify){ auth.email = r.email; nav('/join?mode=verify'); return; }
-    await afterLogin(d.role==='driver' ? '/vehicle' : '/find'); toast('Welcome to CampusLift!'); },
+    await afterLogin(d.role==='driver' ? '/vehicle' : '/find'); toast('Welcome to RideMate!'); },
   async login(d){ const r = await api('/api/auth/login', d); if(r.needVerify){ auth.email = r.email; toast('We emailed you a verification code.'); nav('/join?mode=verify'); return; } await afterLogin(/^\/[a-z]/i.test(d.next||'') ? d.next : '/app'); },
   async verify(d){ await api('/api/auth/verify', d); closeOverlay(); await afterLogin('/app'); toast('Email verified.'); },
   async forgot(d){ await api('/api/auth/forgot', d); auth.email = d.email; auth.step = 'reset'; render(); toast('If that account exists, a code is on its way.'); },
@@ -4646,7 +4646,7 @@ act('report-user', async t=>{
 act('block-user', async t=>{ const v = await confirmBox('Block this student?', 'You will not see each other’s trips, and they cannot request yours.', 'Block'); if(v) run(null, async()=>{ await api('/api/blocks', {user_id:+t.dataset.id}); await refresh(true); }, 'Blocked.'); });
 act('unblock', t=>run(t, async()=>{ await api('/api/blocks', {user_id:+t.dataset.id, on:false}); await refresh(true); }, 'Unblocked.'));
 act('share-trip', t=>{ const b = B(t.dataset.id); if(!b) return; const url = location.origin+'/share/'+b.shareToken; const c = (state.me.contacts||[])[0];
-  const msg = 'I’m on a CampusLift ride with '+(b.other?b.other.name:'a student')+' ('+(b.vehicle||'')+(b.plate?', '+b.plate:'')+'). Follow live until I arrive: '+url;
+  const msg = 'I’m on a RideMate ride with '+(b.other?b.other.name:'a student')+' ('+(b.vehicle||'')+(b.plate?', '+b.plate:'')+'). Follow live until I arrive: '+url;
   openModal('<h3>Share your live trip</h3><p class="small muted" style="margin:6px 0 12px">Anyone with this link can see the ride status and your last location until the ride ends.</p><div class="row gap-8"><input class="input" value="'+esc(url)+'" readonly aria-label="Trip link"><button class="btn btn-outline" data-action="copy" data-text="'+esc(url)+'">'+icon('copy')+'Copy</button></div>'
     + '<div class="stack gap-8" style="margin-top:12px">'+(c?'<a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/'+esc(c.phone.replace(/[^\d]/g,''))+'?text='+encodeURIComponent(msg)+'">'+icon('message')+'Send to '+esc(c.name)+' on WhatsApp</a><a class="btn btn-outline" href="sms:'+esc(c.phone)+'?body='+encodeURIComponent(msg)+'">'+icon('phone')+'Send by SMS</a>':'<a class="btn btn-outline" href="#/contacts" data-action="close-overlay">Add an emergency contact</a>')
     + (navigator.share?'<button class="btn btn-ghost" data-action="native-share" data-text="'+esc(msg)+'">'+icon('share')+'More options…</button>':'')+'</div>', {label:'Share trip'}); });
@@ -4753,7 +4753,7 @@ async function fireSOS(bookingId){
   openModal('<div class="sos-modal"><span class="feature-ico" style="background:var(--red-soft);color:var(--red)">'+icon('alert-triangle')+'</span><h3>SOS sent to campus safety</h3><p class="small ink-2" id="sos-st">Sending your location…</p>'
     + '<a class="btn btn-danger btn-lg btn-block" href="tel:'+esc(s.emergency||'112')+'">'+icon('phone')+'Call '+esc(s.emergency||'112')+' now</a>'
     + (s.campusSecurity?'<a class="btn btn-outline btn-block" href="tel:'+esc(s.campusSecurity)+'">'+icon('phone')+'Call campus security</a>':'')
-    + (c && b && b.shareToken ? '<a class="btn btn-outline btn-block" target="_blank" rel="noopener" href="https://wa.me/'+esc(c.phone.replace(/[^\d]/g,''))+'?text='+encodeURIComponent('SOS — I need help on my CampusLift ride. Live trip: '+location.origin+'/share/'+b.shareToken)+'">'+icon('message')+'Alert '+esc(c.name)+' on WhatsApp</a>' : '')
+    + (c && b && b.shareToken ? '<a class="btn btn-outline btn-block" target="_blank" rel="noopener" href="https://wa.me/'+esc(c.phone.replace(/[^\d]/g,''))+'?text='+encodeURIComponent('SOS — I need help on my RideMate ride. Live trip: '+location.origin+'/share/'+b.shareToken)+'">'+icon('message')+'Alert '+esc(c.name)+' on WhatsApp</a>' : '')
     + '<button class="btn btn-ghost btn-block" data-action="close-overlay">Close</button></div>', {label:'SOS'});
   const send = (pos)=>api('/api/sos', {booking_id:bookingId, lat:pos&&pos.coords.latitude, lng:pos&&pos.coords.longitude, acc:pos&&pos.coords.accuracy})
     .then(r=>{ const st = el('#sos-st'); if(st) st.textContent = 'Case #'+r.id+' is with campus safety staff'+(pos?' with your location':'')+'. If you are in danger, call '+(s.emergency||'112')+'.'; })
