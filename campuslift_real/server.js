@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ==========================================================================
-   CampusLift — production server (zero dependencies, Node 22+)
+   RideMate — production server (zero dependencies, Node 22+)
    Run:  node server.js            (or: npm start)
    Data: ./data/campuslift.db (SQLite) and ./data/uploads
    Everything is configured with environment variables — see README.md.
@@ -30,7 +30,7 @@ const clientIp = (req) => (process.env.VERCEL || process.env.TRUST_PROXY === '1'
 const SMTP = process.env.SMTP_HOST ? {
   host: process.env.SMTP_HOST, port: +(process.env.SMTP_PORT || 587),
   user: process.env.SMTP_USER || '', pass: process.env.SMTP_PASS || '',
-  from: process.env.SMTP_FROM || process.env.SMTP_USER || 'no-reply@campuslift.local'
+  from: process.env.SMTP_FROM || process.env.SMTP_USER || 'no-reply@ridemate.local'
 } : null;
 const IS_VERCEL = !!process.env.VERCEL;
 /* Neon on Vercel sets several URLs; the direct (unpooled) one is preferred, the pooled one works too */
@@ -40,7 +40,7 @@ const DB_URL = process.env.DATABASE_URL_UNPOOLED || process.env.POSTGRES_URL_NON
   || envEnding('DATABASE_URL_UNPOOLED') || envEnding('POSTGRES_URL_NON_POOLING') || envEnding('POSTGRES_URL') || envEnding('DATABASE_URL') || '';
 if (IS_VERCEL && !DB_URL) {
   /* Vercel's disk is wiped between requests, so a real database is required there. */
-  const msg = 'CampusLift needs a database on Vercel. Open your Vercel project → Storage → Create → Neon (Postgres), connect it to this project, then redeploy.';
+  const msg = 'RideMate needs a database on Vercel. Open your Vercel project → Storage → Create → Neon (Postgres), connect it to this project, then redeploy.';
   console.error(msg);
   module.exports = (req, res) => { res.writeHead(503, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ error: msg })); };
   module.exports.handler = module.exports;
@@ -244,7 +244,7 @@ function sendMail(to, subject, text) {
     const finish = (ok, err) => { if (done) return; done = true; try { sock.end(); } catch {} if (!ok) console.error('[mail] failed:', err); resolve(ok); };
     const lines = [];
     const send = (s) => sock.write(s + '\r\n');
-    const body = [`From: CampusLift <${SMTP.from}>`, `To: <${to}>`, `Subject: ${subject}`, 'MIME-Version: 1.0', 'Content-Type: text/plain; charset=utf-8', `Date: ${new Date().toUTCString()}`, `Message-ID: <${tok(12)}@campuslift>`, '', text.replace(/^\./gm, '..'), '.'].join('\r\n');
+    const body = [`From: RideMate <${SMTP.from}>`, `To: <${to}>`, `Subject: ${subject}`, 'MIME-Version: 1.0', 'Content-Type: text/plain; charset=utf-8', `Date: ${new Date().toUTCString()}`, `Message-ID: <${tok(12)}@campuslift>`, '', text.replace(/^\./gm, '..'), '.'].join('\r\n');
     const seq = [];
     const onLine = (code, last) => {
       if (!last) return;
@@ -424,7 +424,7 @@ R('POST', '/api/auth/signup', async ({ body, req, res }) => {
   if (!emailOk(email)) fail(400, 'Please enter a valid email address.');
   if (!domainAllowed(email)) fail(400, 'Please use your college email address (' + S('allowed_domains') + ').');
   if (pw.length < 8) fail(400, 'Use a password with at least 8 characters.');
-  if (!body.adult) fail(400, 'CampusLift is only for students aged 18 or over.');
+  if (!body.adult) fail(400, 'RideMate is only for students aged 18 or over.');
   if (!body.agree) fail(400, 'Please accept the Terms and Community Guidelines.');
   if (one('SELECT id FROM users WHERE email=?', email)) fail(409, 'An account with this email already exists. Try signing in.');
   const first = !one('SELECT id FROM users LIMIT 1');
@@ -435,7 +435,7 @@ R('POST', '/api/auth/signup', async ({ body, req, res }) => {
   if (claimOwner) setOwner(r.lastInsertRowid);
   audit(r.lastInsertRowid, 'signup', email, claimOwner ? 'owner account (full control)' : '');
   pushAdmins({ type: 'refresh' });
-  if (SMTP) { const c = code6(); run('INSERT OR REPLACE INTO codes(email,purpose,code,expires) VALUES(?,?,?,?)', email, 'verify', c, now() + 15 * 60e3); await sendMail(email, 'Your CampusLift code: ' + c, `Hi ${firstName(name)},\n\nYour CampusLift verification code is ${c}. It expires in 15 minutes.\n\nIf you did not sign up, ignore this email.`); return { needVerify: true, email }; }
+  if (SMTP) { const c = code6(); run('INSERT OR REPLACE INTO codes(email,purpose,code,expires) VALUES(?,?,?,?)', email, 'verify', c, now() + 15 * 60e3); await sendMail(email, 'Your RideMate code: ' + c, `Hi ${firstName(name)},\n\nYour RideMate verification code is ${c}. It expires in 15 minutes.\n\nIf you did not sign up, ignore this email.`); return { needVerify: true, email }; }
   startSession(res, r.lastInsertRowid, req);
   return { ok: true };
 }, { public: true });
@@ -454,16 +454,16 @@ R('POST', '/api/auth/resend', async ({ body, u }) => {
   const email = clean(body.email, 120).toLowerCase() || (u && u.email); if (!SMTP) fail(400, 'Email sending is not configured on this server.');
   limit('resend:' + email, 4, 900e3); const user = one('SELECT name FROM users WHERE email=?', email); if (!user) return { ok: true };
   const c = code6(); run('INSERT OR REPLACE INTO codes(email,purpose,code,expires) VALUES(?,?,?,?)', email, 'verify', c, now() + 15 * 60e3);
-  await sendMail(email, 'Your CampusLift code: ' + c, `Your CampusLift verification code is ${c}. It expires in 15 minutes.`); return { ok: true };
+  await sendMail(email, 'Your RideMate code: ' + c, `Your RideMate verification code is ${c}. It expires in 15 minutes.`); return { ok: true };
 }, { public: true });
 R('POST', '/api/auth/login', ({ body, req, res }) => {
   const email = clean(body.email, 120).toLowerCase(); limit('login:' + email, 10, 900e3); limit('loginip:' + clientIp(req), 40, 900e3);
   const u = one('SELECT * FROM users WHERE email=?', email);
   if (!u || !checkPass(String(body.password || ''), u.pass)) fail(401, 'Email or password is incorrect.');
   if (u.suspended) fail(403, 'This account is suspended' + (u.suspend_reason ? ': ' + u.suspend_reason : '.') + ' Contact campus support.');
-  if (SMTP && !u.email_verified) {
+  if (SMTP && !u.email_verified && u.id !== ownerId()) { // the owner can never be locked out by email settings
     const c = code6(); run('INSERT OR REPLACE INTO codes(email,purpose,code,expires) VALUES(?,?,?,?)', email, 'verify', c, now() + 15 * 60e3);
-    sendMail(email, 'Your CampusLift code: ' + c, `Your CampusLift verification code is ${c}.`); return { needVerify: true, email };
+    sendMail(email, 'Your RideMate code: ' + c, `Your RideMate verification code is ${c}.`); return { needVerify: true, email };
   }
   startSession(res, u.id, req); return { ok: true };
 }, { public: true });
@@ -472,7 +472,7 @@ R('POST', '/api/auth/forgot', async ({ body }) => {
   const email = clean(body.email, 120).toLowerCase(); limit('forgot:' + email, 4, 3600e3);
   if (!SMTP) fail(400, 'Password reset by email is not set up on this server. Ask a campus admin to reset your password from the admin console.');
   const u = one('SELECT id FROM users WHERE email=?', email);
-  if (u) { const c = code6(); run('INSERT OR REPLACE INTO codes(email,purpose,code,expires) VALUES(?,?,?,?)', email, 'reset', c, now() + 15 * 60e3); await sendMail(email, 'Reset your CampusLift password', `Your password reset code is ${c}. It expires in 15 minutes.`); }
+  if (u) { const c = code6(); run('INSERT OR REPLACE INTO codes(email,purpose,code,expires) VALUES(?,?,?,?)', email, 'reset', c, now() + 15 * 60e3); await sendMail(email, 'Reset your RideMate password', `Your password reset code is ${c}. It expires in 15 minutes.`); }
   return { ok: true };
 }, { public: true });
 R('POST', '/api/auth/reset', ({ body, req, res }) => {
@@ -551,7 +551,7 @@ R('POST', '/api/account/delete', ({ u, body, res }) => {
 });
 R('GET', '/api/export', ({ u, res }) => {
   const data = stateFor(u); data.messages = all('SELECT m.* FROM messages m WHERE m.sender_id=?', u.id);
-  res.writeHead(200, { 'Content-Type': 'application/json', 'Content-Disposition': 'attachment; filename="campuslift-my-data.json"' }); res.end(JSON.stringify(data, null, 2)); return null;
+  res.writeHead(200, { 'Content-Type': 'application/json', 'Content-Disposition': 'attachment; filename="ridemate-my-data.json"' }); res.end(JSON.stringify(data, null, 2)); return null;
 });
 
 /* trips */
@@ -795,7 +795,7 @@ A('GET', '/state', ({ u }) => {
 A('POST', '/driver/:id', ({ u, params, body }) => {
   const x = one('SELECT * FROM users WHERE id=?', +params.id); if (!x) fail(404, 'User not found');
   const reason = clean(body.reason, 300);
-  if (body.decision === 'approve') { run("UPDATE users SET driver_status='approved', driver_note='' WHERE id=?", x.id); run("UPDATE docs SET status='approved' WHERE user_id=?", x.id); notify(x.id, 'driver', 'Driver profile approved', 'You can now offer rides on CampusLift.', '/offer'); }
+  if (body.decision === 'approve') { run("UPDATE users SET driver_status='approved', driver_note='' WHERE id=?", x.id); run("UPDATE docs SET status='approved' WHERE user_id=?", x.id); notify(x.id, 'driver', 'Driver profile approved', 'You can now offer rides on RideMate.', '/offer'); }
   else if (body.decision === 'reject') { if (!reason) fail(400, 'Give the student a reason so they can fix it.'); run("UPDATE users SET driver_status='rejected', driver_note=? WHERE id=?", reason, x.id); notify(x.id, 'driver', 'Driver profile needs changes', reason, '/vehicle'); }
   else if (body.decision === 'revoke') { if (!reason) fail(400, 'Reason required'); run("UPDATE users SET driver_status='rejected', driver_note=? WHERE id=?", reason, x.id); run("UPDATE trips SET status='cancelled' WHERE driver_id=? AND status='open'", x.id); notify(x.id, 'driver', 'Driver access paused', reason, '/vehicle'); }
   else fail(400, 'Unknown decision');
@@ -876,7 +876,7 @@ OWN('POST', '/broadcast', ({ u, body }) => {
 A('GET', '/export', ({ res }) => {
   const rows = all('SELECT b.id, t.date, t.depart, t.from_text, t.to_text, COALESCE(b.fare, t.fare) AS fare, b.status, b.paid FROM bookings b JOIN trips t ON t.id=b.trip_id ORDER BY b.id');
   const csv = 'id,date,depart,from,to,fare,status,paid\n' + rows.map(r => [r.id, r.date, r.depart, r.from_text, r.to_text, r.fare, r.status, r.paid].map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
-  res.writeHead(200, { 'Content-Type': 'text/csv', 'Content-Disposition': 'attachment; filename="campuslift-rides.csv"' }); res.end(csv); return null;
+  res.writeHead(200, { 'Content-Type': 'text/csv', 'Content-Disposition': 'attachment; filename="ridemate-rides.csv"' }); res.end(csv); return null;
 });
 
 /* ---------------- static + server ---------------- */
@@ -937,7 +937,7 @@ async function handler(req, res) {
 const server = http.createServer(handler);
 if (require.main === module) {
   server.listen(PORT, HOST, () => {
-    console.log(`\n  CampusLift is running →  http://localhost:${PORT}`);
+    console.log(`\n  RideMate is running →  http://localhost:${PORT}`);
     console.log(`  Database:               ${DB_URL ? 'Postgres (' + new URL(DB_URL).hostname + ')' : 'SQLite in ' + DATA_DIR}`);
     console.log(`  Email (SMTP):           ${SMTP ? SMTP.host : 'not configured — sign-ups are active immediately'}`);
     if (!one('SELECT id FROM users LIMIT 1')) console.log(`  First account to sign up${ADMIN_EMAIL ? ' with ' + ADMIN_EMAIL : ''} becomes the admin.\n`);

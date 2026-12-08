@@ -1,7 +1,7 @@
 {
-  "name": "campuslift",
+  "name": "ridemate",
   "version": "3.0.0",
-  "description": "CampusLift — verified student commute sharing. Zero-dependency Node server + web app.",
+  "description": "RideMate — verified student commute sharing. Zero-dependency Node server + web app.",
   "main": "server.js",
   "scripts": { "start": "node --no-warnings server.js", "build:web": "python3 build.py" },
   "engines": { "node": ">=22.5" },
