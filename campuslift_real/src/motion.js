@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CAMPUSLIFT V3 PRO — Motion engine
+   RIDEMATE V3 PRO — Motion engine
    One rAF scroll loop (transform/opacity only), scroll-scrubbed film canvas,
    pinned horizontal reel, parallax, split-text reveals, spotlight + tilt +
    magnetic + ripple micro-interactions, view transitions, keyboard shortcuts.

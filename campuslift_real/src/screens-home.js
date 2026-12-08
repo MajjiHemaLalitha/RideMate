@@ -1,12 +1,12 @@
 /* ==========================================================================
-   CAMPUSLIFT V2.5 — Public marketing home (13-part narrative)
+   RIDEMATE V2.5 — Public marketing home (13-part narrative)
    1 announce · 2 nav · 3 hero · 4 trust strip · 5 try-it · 6 six-stage story
    7 bento + tabs · 8 safety chapter · 9 product preview · 10 FAQ · 11 CTA · 12 footer
    ========================================================================== */
 function trustStrip(){
   const items = [
     ['user','18+ students only','No age bypass'],
-    ['graduation-cap','Verified college email','Allow-listed domains'],
+    ['graduation-cap','Verified email','One account per email'],
     ['clipboard-check','Document-checked drivers','Licence · RC · insurance · PUC'],
     ['pin','Admin-approved pickup pins','Unsafe stops cannot exist'],
     ['clock','Location only in the ride window','Ends at completion'],
@@ -73,7 +73,7 @@ function storySection(){
     +   '<div class="story-intro reveal"><span class="eyebrow">How it works</span><h2 data-split>One ride, six stages.</h2>'
     +     '<p class="lead" style="max-width:58ch">Verified students, a pickup point you choose, and coordination that lives inside the ride. Scroll to follow a single illustrative trip — the map stays put and the card updates.</p></div>'
     +   '<ol class="three-ideas reveal">'
-    +     '<li><span class="num">1</span><b>Verified students</b><small>College email, 18+ check, drivers add documents.</small></li>'
+    +     '<li><span class="num">1</span><b>Verified students</b><small>Email sign-up, 18+ check, drivers add documents.</small></li>'
     +     '<li><span class="num">2</span><b>Choose a pickup point</b><small>Approved pins on the driver’s own route.</small></li>'
     +     '<li><span class="num">3</span><b>Ride-specific coordination</b><small>Chat, ride code and location only for this booking.</small></li></ol>'
     +   '<div class="story-grid">'
@@ -121,13 +121,13 @@ function safetyRow(ic, title, body){
 
 /* ---------- FAQ + CTA ---------- */
 const HOME_FAQS = [
-  {q:'Who can use CampusLift?', a:'Students aged 18 or over who sign up with their college email. Drivers also add their vehicle and upload their licence, RC and insurance for a campus admin to review.'},
+  {q:'Who can use RideMate?', a:'Students aged 18 or over who sign up with their email. Drivers also add their vehicle and upload their licence, RC and insurance for a campus admin to review.'},
   {q:'How does a booking work?', a:'Search trips on your route, pick one of the driver’s approved pickup points and send a request. You get a 4-digit ride code on your booking straight away — give it to the driver, who types it to accept. Fare is ₹3 per km, paid in cash by hand.'},
-  {q:'How much does it cost?', a:'₹3 per km, from your pickup point to the destination. You see your exact fare before you request, and you pay the driver in cash, by hand, after the ride. There are no online payments and CampusLift charges no commission.'},
+  {q:'How much does it cost?', a:'₹3 per km, from your pickup point to the destination. You see your exact fare before you request, and you pay the driver in cash, by hand, after the ride. There are no online payments and RideMate charges no commission.'},
   {q:'When is my location shared?', a:'Only during your ride window — from a few minutes before pickup until the ride is completed or cancelled — and only with the other student on that booking, or campus safety if you press SOS.'},
   {q:'What happens in an emergency?', a:'Call 112 first. On the ride screen, hold SOS for two seconds: campus safety staff get a case with your location, and you can send your live trip to an emergency contact.'},
   {q:'Can I cancel?', a:'Yes, either side can cancel before the ride starts. Nothing is owed for a ride that did not happen.'},
-  {q:'Is this a taxi service?', a:'No. CampusLift is a technology platform that connects students who are already travelling the same way. It does not provide transport or employ drivers.'}
+  {q:'Is this a taxi service?', a:'No. RideMate is a technology platform that connects students who are already travelling the same way. It does not provide transport or employ drivers.'}
 ];
 function faqSection(){
   const all = HOME_FAQS;
@@ -145,7 +145,7 @@ function finalCta(){
   return '<section class="section"><div class="wrap"><div class="cta-panel cta-pro reveal clip-reveal"><img class="cta-img" src="'+ASSET+'img/still-campus.webp" alt="" loading="lazy" data-speed="-0.07">'
     + '<svg class="cta-contours" viewBox="0 0 800 300" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor"><path d="M-10 220C120 170 240 270 380 220S620 130 810 190"/><path d="M-10 250C124 202 246 298 384 250S624 164 810 222"/><path d="M-10 90C100 50 250 130 390 80S630 20 810 70"/></g></svg>'
     + '<div class="stack gap-12" style="max-width:54ch;position:relative"><h2 data-split>Same route? Share the seat.</h2>'
-    +   '<p class="lead" style="color:rgba(255,255,255,.8)">Sign up with your college email in under a minute. Find a seat on a trip that is already happening — or share the empty seat on yours.</p></div>'
+    +   '<p class="lead" style="color:rgba(255,255,255,.8)">Sign up with your email in under a minute. Find a seat on a trip that is already happening — or share the empty seat on yours.</p></div>'
     + '<div class="row gap-12 wrap-flex" style="position:relative"><a href="#/join?mode=signup&role=rider" class="btn btn-lg btn-white" data-magnetic>'+icon('search')+'Find a seat</a><a href="#/join?mode=signup&role=driver" class="btn btn-lg btn-ghost-light">'+icon('plus-circle')+'Offer a ride</a></div>'
     + '</div></div></section>';
 }
@@ -160,13 +160,13 @@ function rolesSection(){
     + '<div class="roles-grid">'
     + '<a class="role-big reveal" href="#/join?mode=signup&role=rider" data-tilt><img src="assets/clips/poster-1.webp" alt="A student waiting at a pickup point with a helmet in hand" loading="lazy"><div class="rb-copy"><span class="badge badge-glass">Rider</span><h3>Find a seat</h3><p>Find a verified student already riding your route. Pick a pin on their route, see the time and the full fare, and request the seat.</p><span class="btn btn-white">'+icon('search')+'Find a seat</span></div></a>'
     + '<a class="role-big reveal reveal-d1" href="#/join?mode=signup&role=driver" data-tilt><img src="assets/clips/poster-2.webp" alt="Two students riding a motorcycle past a sunlit wall" loading="lazy"><div class="rb-copy"><span class="badge badge-glass">Driver</span><h3>Offer a ride</h3><p>Post the trip you already make. Choose approved pickup points on your route, accept who you ride with, and split the petrol.</p><span class="btn btn-teal">'+icon('plus-circle')+'Offer a ride</span></div></a>'
-    + '</div>' + (state.me ? '' : '<p class="small center" style="margin-top:16px">Already on CampusLift? <a class="link" href="#/join?mode=login">Log in</a></p>') + '</div></section>';
+    + '</div>' + (state.me ? '' : '<p class="small center" style="margin-top:16px">Already on RideMate? <a class="link" href="#/join?mode=login">Log in</a></p>') + '</div></section>';
 }
 function liveBand(){
   const s = homeStats;
   return '<section class="live-band"><div class="wrap live-grid">'
     + [['openTrips','Open trips right now'],['students','Students signed up'],['completed','Rides completed'],['zonesN','Approved pickup points']].map(([k,l])=>'<div class="live-stat reveal"><b class="num" data-live="'+k+'">'+(k==='zonesN'?(s.zones||[]).length:(s[k]||0))+'</b><span>'+l+'</span></div>').join('')
-    + '</div><p class="wrap tiny live-note">Live from the CampusLift database — no rounding, no made-up numbers.</p></section>';
+    + '</div><p class="wrap tiny live-note">Live from the RideMate database — no rounding, no made-up numbers.</p></section>';
 }
 function updateHomeLive(){
   const s = homeStats; els('[data-live]').forEach(n=>{ const k = n.getAttribute('data-live'); const v = k==='zonesN' ? (s.zones||[]).length : (s[k]||0); n.textContent = v; });

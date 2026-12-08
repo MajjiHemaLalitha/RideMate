@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CAMPUSLIFT — actions, forms, live location, SOS, maps and boot
+   RIDEMATE — actions, forms, live location, SOS, maps and boot
    ========================================================================== */
 function formData(form){
   const o = {};
@@ -13,7 +13,7 @@ function formData(form){
 }
 const FORMS = {
   async signup(d){ const r = await api('/api/auth/signup', d); if(r.needVerify){ auth.email = r.email; nav('/join?mode=verify'); return; }
-    await afterLogin(d.role==='driver' ? '/vehicle' : '/find'); toast('Welcome to CampusLift!'); },
+    await afterLogin(d.role==='driver' ? '/vehicle' : '/find'); toast('Welcome to RideMate!'); },
   async login(d){ const r = await api('/api/auth/login', d); if(r.needVerify){ auth.email = r.email; toast('We emailed you a verification code.'); nav('/join?mode=verify'); return; } await afterLogin(/^\/[a-z]/i.test(d.next||'') ? d.next : '/app'); },
   async verify(d){ await api('/api/auth/verify', d); closeOverlay(); await afterLogin('/app'); toast('Email verified.'); },
   async forgot(d){ await api('/api/auth/forgot', d); auth.email = d.email; auth.step = 'reset'; render(); toast('If that account exists, a code is on its way.'); },
@@ -114,7 +114,7 @@ act('report-user', async t=>{
 act('block-user', async t=>{ const v = await confirmBox('Block this student?', 'You will not see each other’s trips, and they cannot request yours.', 'Block'); if(v) run(null, async()=>{ await api('/api/blocks', {user_id:+t.dataset.id}); await refresh(true); }, 'Blocked.'); });
 act('unblock', t=>run(t, async()=>{ await api('/api/blocks', {user_id:+t.dataset.id, on:false}); await refresh(true); }, 'Unblocked.'));
 act('share-trip', t=>{ const b = B(t.dataset.id); if(!b) return; const url = location.origin+'/share/'+b.shareToken; const c = (state.me.contacts||[])[0];
-  const msg = 'I’m on a CampusLift ride with '+(b.other?b.other.name:'a student')+' ('+(b.vehicle||'')+(b.plate?', '+b.plate:'')+'). Follow live until I arrive: '+url;
+  const msg = 'I’m on a RideMate ride with '+(b.other?b.other.name:'a student')+' ('+(b.vehicle||'')+(b.plate?', '+b.plate:'')+'). Follow live until I arrive: '+url;
   openModal('<h3>Share your live trip</h3><p class="small muted" style="margin:6px 0 12px">Anyone with this link can see the ride status and your last location until the ride ends.</p><div class="row gap-8"><input class="input" value="'+esc(url)+'" readonly aria-label="Trip link"><button class="btn btn-outline" data-action="copy" data-text="'+esc(url)+'">'+icon('copy')+'Copy</button></div>'
     + '<div class="stack gap-8" style="margin-top:12px">'+(c?'<a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/'+esc(c.phone.replace(/[^\d]/g,''))+'?text='+encodeURIComponent(msg)+'">'+icon('message')+'Send to '+esc(c.name)+' on WhatsApp</a><a class="btn btn-outline" href="sms:'+esc(c.phone)+'?body='+encodeURIComponent(msg)+'">'+icon('phone')+'Send by SMS</a>':'<a class="btn btn-outline" href="#/contacts" data-action="close-overlay">Add an emergency contact</a>')
     + (navigator.share?'<button class="btn btn-ghost" data-action="native-share" data-text="'+esc(msg)+'">'+icon('share')+'More options…</button>':'')+'</div>', {label:'Share trip'}); });
@@ -221,7 +221,7 @@ async function fireSOS(bookingId){
   openModal('<div class="sos-modal"><span class="feature-ico" style="background:var(--red-soft);color:var(--red)">'+icon('alert-triangle')+'</span><h3>SOS sent to campus safety</h3><p class="small ink-2" id="sos-st">Sending your location…</p>'
     + '<a class="btn btn-danger btn-lg btn-block" href="tel:'+esc(s.emergency||'112')+'">'+icon('phone')+'Call '+esc(s.emergency||'112')+' now</a>'
     + (s.campusSecurity?'<a class="btn btn-outline btn-block" href="tel:'+esc(s.campusSecurity)+'">'+icon('phone')+'Call campus security</a>':'')
-    + (c && b && b.shareToken ? '<a class="btn btn-outline btn-block" target="_blank" rel="noopener" href="https://wa.me/'+esc(c.phone.replace(/[^\d]/g,''))+'?text='+encodeURIComponent('SOS — I need help on my CampusLift ride. Live trip: '+location.origin+'/share/'+b.shareToken)+'">'+icon('message')+'Alert '+esc(c.name)+' on WhatsApp</a>' : '')
+    + (c && b && b.shareToken ? '<a class="btn btn-outline btn-block" target="_blank" rel="noopener" href="https://wa.me/'+esc(c.phone.replace(/[^\d]/g,''))+'?text='+encodeURIComponent('SOS — I need help on my RideMate ride. Live trip: '+location.origin+'/share/'+b.shareToken)+'">'+icon('message')+'Alert '+esc(c.name)+' on WhatsApp</a>' : '')
     + '<button class="btn btn-ghost btn-block" data-action="close-overlay">Close</button></div>', {label:'SOS'});
   const send = (pos)=>api('/api/sos', {booking_id:bookingId, lat:pos&&pos.coords.latitude, lng:pos&&pos.coords.longitude, acc:pos&&pos.coords.accuracy})
     .then(r=>{ const st = el('#sos-st'); if(st) st.textContent = 'Case #'+r.id+' is with campus safety staff'+(pos?' with your location':'')+'. If you are in danger, call '+(s.emergency||'112')+'.'; })

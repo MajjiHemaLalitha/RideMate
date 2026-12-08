@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CAMPUSLIFT — Stylised vector map renderer (no network, no map vendor)
+   RIDEMATE — Stylised vector map renderer (no network, no map vendor)
    ========================================================================== */
 function mulberry32(a){
   return function(){

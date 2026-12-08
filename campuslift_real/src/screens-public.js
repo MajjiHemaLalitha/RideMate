@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CAMPUSLIFT — sign up / log in / verify / reset, and the policy pages
+   RIDEMATE — sign up / log in / verify / reset, and the policy pages
    ========================================================================== */
 const auth = { mode:'signup', role:'', step:'form', email:'', err:'' };
 
@@ -13,7 +13,7 @@ function JoinScreen(params){
     + '<ul class="join-points">'+['Verified students only, 18+','Approved pickup points on the driver’s route','₹'+((state.settings||{}).ratePerKm||3)+' per km, paid in cash','Ride code to accept + helmet check every ride','No phone numbers shared — chat in the app'].map(x=>'<li>'+icon('check-circle')+esc(x)+'</li>').join('')+'</ul></div></aside>';
   let form = '';
   if(mode==='signup' && !role){
-    form = '<h1 class="join-h">How will you use CampusLift?</h1><p class="small muted" style="margin-bottom:18px">You can do both later — this just decides where we take you first.</p>'
+    form = '<h1 class="join-h">How will you use RideMate?</h1><p class="small muted" style="margin-bottom:18px">You can do both later — this just decides where we take you first.</p>'
       + '<div class="role-pick">'
       + '<a class="role-card" href="#/join?mode=signup&role=rider" data-tilt><span class="feature-ico">'+icon('search')+'</span><b>Find a seat</b><span class="small muted">Ride with a verified student who is already going your way.</span>'+icon('arrow-right','rc-go')+'</a>'
       + '<a class="role-card is-primary" href="#/join?mode=signup&role=driver" data-tilt><span class="feature-ico">'+icon('plus-circle')+'</span><b>Offer a ride</b><span class="small" style="opacity:.75">Share the empty seat on a trip you already make, and split the petrol.</span>'+icon('arrow-right','rc-go')+'</a>'
@@ -25,7 +25,7 @@ function JoinScreen(params){
       + '<p class="small muted" style="margin-bottom:16px">'+(role==='driver'?'After sign-up you will add your vehicle and documents for a quick campus review.':'After sign-up you can search rides on your route straight away.')+'</p>'
       + '<form data-form="signup" class="stack gap-12" novalidate><input type="hidden" name="role" value="'+role+'">'
       + field('name','Full name','text','autocomplete="name" required minlength="2"')
-      + field('email','College email','email','autocomplete="email" required', dom ? 'Use your @'+esc(dom)+' address.' : 'Use your college email address.')
+      + field('email','Email','email','autocomplete="email" required', dom ? 'Use your @'+esc(dom)+' address.' : 'Any email address works.')
       + field('password','Password','password','autocomplete="new-password" required minlength="8"','At least 8 characters.')
       + '<div class="g-2 grid" style="gap:12px">'+field('phone','Mobile (optional)','tel','autocomplete="tel"','Never shown to other students.')+field('college','College','text','value="'+esc(s.campus||'')+'"')+'</div>'
       + checkField('adult','I am 18 or older and a currently enrolled student.')
@@ -33,9 +33,9 @@ function JoinScreen(params){
       + '<button class="btn btn-primary btn-lg btn-block" type="submit">'+icon('user')+'Create account</button>'
       + '</form><p class="small" style="margin-top:16px">Already have an account? <a class="link" href="#/join?mode=login">Log in</a></p>';
   } else if(mode==='login'){
-    form = '<h1 class="join-h">Welcome back</h1><p class="small muted" style="margin-bottom:16px">Log in with your college email.</p>'
+    form = '<h1 class="join-h">Welcome back</h1><p class="small muted" style="margin-bottom:16px">Log in with your email.</p>'
       + '<form data-form="login" class="stack gap-12" novalidate><input type="hidden" name="next" value="'+esc(params.next||'')+'">'
-      + field('email','College email','email','autocomplete="email" required')
+      + field('email','Email','email','autocomplete="email" required')
       + field('password','Password','password','autocomplete="current-password" required')
       + '<div class="between"><label class="row gap-8 small"><input type="checkbox" checked disabled> Keep me signed in</label><a class="link small" href="#/join?mode=forgot">Forgot password?</a></div>'
       + '<button class="btn btn-primary btn-lg btn-block" type="submit">'+icon('log-in')+'Log in</button></form>'
@@ -45,7 +45,7 @@ function JoinScreen(params){
     form = '<h1 class="join-h">Reset your password</h1>'
       + (s.smtp ? (sent
           ? '<p class="small muted" style="margin-bottom:16px">We emailed a 6-digit code to <b>'+esc(auth.email)+'</b>.</p><form data-form="reset" class="stack gap-12"><input type="hidden" name="email" value="'+esc(auth.email)+'">'+field('code','6-digit code','text','inputmode="numeric" maxlength="6" autocomplete="one-time-code" required')+field('password','New password','password','autocomplete="new-password" minlength="8" required')+'<button class="btn btn-primary btn-block" type="submit">Set new password</button></form>'
-          : '<p class="small muted" style="margin-bottom:16px">Enter your account email and we will send a reset code.</p><form data-form="forgot" class="stack gap-12">'+field('email','College email','email','required')+'<button class="btn btn-primary btn-block" type="submit">Send code</button></form>')
+          : '<p class="small muted" style="margin-bottom:16px">Enter your account email and we will send a reset code.</p><form data-form="forgot" class="stack gap-12">'+field('email','Email','email','required')+'<button class="btn btn-primary btn-block" type="submit">Send code</button></form>')
         : '<div class="banner banner-teal">'+icon('info')+'<span>Ask a campus admin to reset your password from the staff console — you will get a temporary password to log in with, then change it in Settings.</span></div>')
       + '<p class="small" style="margin-top:16px"><a class="link" href="#/join?mode=login">Back to log in</a></p>';
   } else {
@@ -71,12 +71,12 @@ function policyContent(){
   const s = state.settings||{};
   const em = s.emergency||'112';
   return {
-    terms:{intro:'The agreement between you and CampusLift, in plain language.', sections:[
-      ['What CampusLift is','A technology platform that connects verified students. A student who is already making a journey offers an unused seat to another student going the same way, and the two share the running cost. CampusLift does not provide transport, does not employ or pay drivers, and does not own, operate or insure the vehicles listed.'],
+    terms:{intro:'The agreement between you and RideMate, in plain language.', sections:[
+      ['What RideMate is','A technology platform that connects verified students. A student who is already making a journey offers an unused seat to another student going the same way, and the two share the running cost. RideMate does not provide transport, does not employ or pay drivers, and does not own, operate or insure the vehicles listed.'],
       ['Who can use it','You must be 18 or older, a currently enrolled student at '+(s.campus||'a participating college')+', and use your own account with your real name. One account per person.'],
       ['Your responsibilities','Keep your details accurate, follow the Safety rules and Community guidelines, confirm the person, the vehicle and the ride code for every booking, and wear a helmet on two-wheelers. Drivers must hold a valid licence, registration and insurance for the vehicle, and comply with traffic law.'],
       ['Suspension','Campus admins can pause or suspend an account for safety reports, fraud, harassment, repeated no-shows or expired documents. You can ask for a review through Support.'],
-      ['Liability','Each driver is responsible for their vehicle, licence and insurance. Use of CampusLift does not replace your own judgement — if something feels wrong, do not start the ride. Mandatory rights under Indian law are not affected.']]},
+      ['Liability','Each driver is responsible for their vehicle, licence and insurance. Use of RideMate does not replace your own judgement — if something feels wrong, do not start the ride. Mandatory rights under Indian law are not affected.']]},
     ride:{intro:'What you agree to each time you book or offer a seat.', sections:[
       ['Who travels','The passenger and the driver named on the booking, on the vehicle shown. No extra passengers.'],
       ['Pickup and drop','The passenger picks one approved pickup point on the driver’s route. The drop is the trip destination unless both agree otherwise in chat.'],
@@ -95,16 +95,16 @@ function policyContent(){
     community:{intro:'How every student is expected to behave.', sections:[
       ['Respect','No harassment, threats, discriminatory language or unwanted contact — on the ride or in chat. Block or report from the ride and chat screens.'],
       ['Honesty','Do not misrepresent documents, your college status or a ride you did not take.'],
-      ['Privacy of others','Do not share another student’s location, plate, photos or messages outside CampusLift.'],
+      ['Privacy of others','Do not share another student’s location, plate, photos or messages outside RideMate.'],
       ['Reliability','Turn up on time, and cancel early if plans change.'],
       ['Reporting','Every report gets a case number and a human reviewer. Retaliation for reporting is itself a breach.']]},
     privacy:{intro:'What we collect, why, and your controls.', sections:[
-      ['What we collect','Your account details (name, college email, optional phone, college), emergency contacts you add, vehicle and documents if you drive, trips, bookings, ride chat, ratings, reports and support cases.'],
+      ['What we collect','Your account details (name, email, optional phone, college), emergency contacts you add, vehicle and documents if you drive, trips, bookings, ride chat, ratings, reports and support cases.'],
       ['Who sees what','Other students see your short name, initials, verification, rating and — for drivers — vehicle model and last digits of the plate. Your phone number and email are never shown to other students.'],
       ['Location','Only during an active ride window, only to the other person on that booking (and campus safety if you press SOS). It is cleared when the ride ends.'],
-      ['Documents','Stored privately on the CampusLift server and visible only to you and campus admins. Every admin view is written to the audit log.'],
+      ['Documents','Stored privately on the RideMate server and visible only to you and campus admins. Every admin view is written to the audit log.'],
       ['Your controls','Download all your data or delete your account from Settings & privacy.']]},
-    payments:{intro:'Cash by hand only. CampusLift has no online payments and never takes or holds money.', sections:[
+    payments:{intro:'Cash by hand only. RideMate has no online payments and never takes or holds money.', sections:[
       ['Paying for a ride','After the ride, the passenger hands the fare to the driver in cash and taps “I’ve paid in cash”. The driver confirms they received it, and both get a receipt in the app. There is no UPI, card or wallet payment.'],
       ['If a ride doesn’t happen','Nothing is owed. A cancelled or declined request costs nothing.'],
       ['Fares','₹'+(s.ratePerKm||3)+' per km — a cost share for petrol. Distance is measured from the passenger’s pickup point to the destination. No surge, no hidden fees, no commission.'],

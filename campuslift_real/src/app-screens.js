@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CAMPUSLIFT — student app screens (all data comes from the server)
+   RIDEMATE — student app screens (all data comes from the server)
    ========================================================================== */
 const STATUS = {
   requested:['Request sent','amber','clock'], accepted:['Accepted','teal','check-circle'], arrived:['Driver arrived','teal','pin'], riding:['Ride in progress','teal','navigation'],
@@ -58,7 +58,7 @@ function DashboardScreen(){
       + '<div class="row gap-8 wrap-flex" style="margin-top:14px"><a class="btn btn-primary btn-sm" href="#/ride?id='+next.id+'">'+icon('route')+'Open ride</a>'+(next.chatOpen?'<a class="btn btn-outline btn-sm" href="#/messages?id='+next.id+'">'+icon('message')+'Chat'+(next.unread?' ('+next.unread+')':'')+'</a>':'')+'</div></div></section>'
     : '<section class="card card-pad reveal">'+emptyState('route','No upcoming rides','Search for a seat on a trip that is already happening, or offer yours.','<a class="btn btn-primary btn-sm" href="#/find">Find a ride</a><a class="btn btn-outline btn-sm" href="#/offer">Offer a ride</a>')+'</section>';
   const reqCard = reqs.length ? panelCard('Seat requests waiting for you', reqs.slice(0,4).map(rideRow).join('')+(reqs.length>4?'<a class="link small" href="#/trips">See all '+reqs.length+'</a>':''), {badge:'<span class="badge badge-amber">'+reqs.length+'</span>', flush:false, cls:'reveal'}) : '';
-  const impact = '<section class="card impact-card reveal" data-widget="impact"><div class="panel-head"><b>Your CampusLift so far</b><span class="badge badge-outline">From your completed rides</span></div><div class="card-pad"><div class="kpis">'
+  const impact = '<section class="card impact-card reveal" data-widget="impact"><div class="panel-head"><b>Your RideMate so far</b><span class="badge badge-outline">From your completed rides</span></div><div class="card-pad"><div class="kpis">'
     + kpi(done.length,'Rides completed') + kpi(done.filter(b=>b.role==='driver').length,'As driver') + kpi(done.filter(b=>b.role==='passenger').length,'As passenger') + kpi('₹'+shared,'Cost shared')
     + '</div><p class="tiny muted" style="margin-top:10px">'+(me.rating?'Your rating: '+me.rating.toFixed(1)+' ★ from '+me.ratings+' ratings.':'Ratings appear after your first completed ride.')+'</p></div></section>';
   const cm = me.commute||{};
@@ -220,7 +220,7 @@ function RideScreen(params){
     else if(['accepted','arrived'].includes(b.status)) primary = '<div class="otp-show"><span class="m-lbl">Your ride code · verified ✓</span><div class="otp-digits">'+String(b.otp||'').split('').map(d=>'<span class="num">'+esc(d)+'</span>').join('')+'</div>'
       + (b.status==='arrived' ? '<div class="checklist small">'+['Plate ends in '+(b.plate?b.plate.slice(-4):'— (see vehicle)'),'Vehicle: '+(b.vehicle||'as listed'),'Person: '+(o.name||'your driver'),'Helmet on before you sit'].map(x=>'<div>'+icon('check-circle')+esc(x)+'</div>').join('')+'</div>' : '<p class="tiny muted">'+esc(o.first||'Your driver')+' accepted with this code. At pickup, check the plate and helmet before you sit.</p>')+'</div>';
     else if(b.status==='riding') primary = '<p class="small ink-2">Enjoy the ride. Your trip can be shared with a trusted contact below.</p>';
-    else if(b.status==='completed') primary = b.paid==='unpaid' ? '<div class="pay-box"><b>Pay '+esc(o.first||'your driver')+' '+inr(b.fare)+' in cash</b><p class="tiny muted">'+(b.km?'~'+b.km+' km × ₹'+rate()+'/km. ':'')+'Hand the cash to the driver. CampusLift has no online payments.</p><div class="row gap-8 wrap-flex">'
+    else if(b.status==='completed') primary = b.paid==='unpaid' ? '<div class="pay-box"><b>Pay '+esc(o.first||'your driver')+' '+inr(b.fare)+' in cash</b><p class="tiny muted">'+(b.km?'~'+b.km+' km × ₹'+rate()+'/km. ':'')+'Hand the cash to the driver. RideMate has no online payments.</p><div class="row gap-8 wrap-flex">'
         + '<button class="btn btn-primary" data-action="bk-paid" data-id="'+b.id+'" data-method="cash">'+icon('check')+'I’ve paid '+inr(b.fare)+' in cash</button></div></div>'
       : '<div class="banner banner-teal">'+icon('check-circle')+'<span>'+(b.paid==='confirmed'?'Payment confirmed by the driver.':b.paid==='disputed'?'The driver reported this payment as not received. Support will contact you.':'You marked this ride as paid. Waiting for the driver to confirm.')+'</span></div>';
   }
@@ -397,6 +397,6 @@ function SettingsScreen(){
     + '<div class="field"><label for="st-motion">Motion</label><select class="select" id="st-motion" data-change="pref-motion">'+[['system','Match my device'],['full','Full motion'],['reduced','Reduced motion']].map(([k,l])=>'<option value="'+k+'" '+(prefs.motion===k?'selected':'')+'>'+l+'</option>').join('')+'</select></div>'
     + '<div class="field"><label for="st-text">Text size</label><select class="select" id="st-text" data-change="pref-text">'+[[1,'Default'],[1.1,'Large'],[1.2,'Larger']].map(([k,l])=>'<option value="'+k+'" '+(+prefs.textScale===k?'selected':'')+'>'+l+'</option>').join('')+'</select></div></section>'
     + '<form data-form="password" class="card card-pad stack gap-12 reveal"><h3>Change password</h3>'+field('old','Current password','password','autocomplete="current-password" required')+field('password','New password','password','autocomplete="new-password" minlength="8" required')+'<div><button class="btn btn-primary" type="submit">Update password</button></div></form>'
-    + '<section class="card card-pad stack gap-10 reveal"><h3>Your data</h3><p class="small muted">Download everything CampusLift stores about you as a JSON file.</p><div><a class="btn btn-outline" href="/api/export" download>'+icon('download')+'Download my data</a></div></section>'
+    + '<section class="card card-pad stack gap-10 reveal"><h3>Your data</h3><p class="small muted">Download everything RideMate stores about you as a JSON file.</p><div><a class="btn btn-outline" href="/api/export" download>'+icon('download')+'Download my data</a></div></section>'
     + '<section class="card card-pad stack gap-10 reveal danger-zone"><h3>Delete account</h3><p class="small muted">Permanently removes your profile, trips, bookings, chats and documents. Active rides must be finished first.</p><div class="row gap-8"><button class="btn btn-danger" data-action="delete-account">'+icon('trash')+'Delete my account</button><button class="btn btn-ghost" data-action="logout">'+icon('log-out')+'Log out</button></div></section></div>';
 }

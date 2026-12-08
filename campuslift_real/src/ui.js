@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CAMPUSLIFT V2.5 — Reusable UI helpers (design-system components)
+   RIDEMATE V2.5 — Reusable UI helpers (design-system components)
    ========================================================================== */
 
 /* action registries: A2 = click actions, A2c = change actions (inputs/selects with data-action) */

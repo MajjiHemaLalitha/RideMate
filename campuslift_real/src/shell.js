@@ -1,7 +1,7 @@
 /* ==========================================================================
-   CAMPUSLIFT — page shells: public site, student app, staff console
+   RIDEMATE — page shells: public site, student app, staff console
    ========================================================================== */
-function brandLink(href){ return '<a href="'+href+'" class="brand" aria-label="CampusLift home"><span class="brand-mark">'+icon('route')+'</span><span>CampusLift</span></a>'; }
+function brandLink(href){ return '<a href="'+href+'" class="brand" aria-label="RideMate home"><span class="brand-mark">'+icon('route')+'</span><span>RideMate</span></a>'; }
 function themeButton(){ return '<button class="icon-btn" data-theme-btn data-action="toggle-theme" aria-label="'+(state.theme==='light'?'Switch to dark theme':'Switch to light theme')+'">'+icon(state.theme==='light'?'moon':'sun')+'</button>'; }
 function publicLinks(){ return [['roles','Get started'],['story','How it works'],['safety','Safety'],['faq','FAQs']]; }
 function offlineBanner(){
@@ -41,12 +41,12 @@ function footerHTML(){
   return '<footer class="site-footer"><div class="wrap"><div class="footer-grid footer-grid-5">'
     + '<div class="stack gap-16 footer-brand">'+brandLink('#/')
     +   '<p class="small" style="max-width:36ch;color:rgba(255,255,255,.66)">Verified students sharing the seat on a journey they are already making — to '+esc(s.campus||'campus')+' and back.</p>'
-    +   '<div class="footer-note">'+icon('info')+'<span>CampusLift is a technology platform that connects students. It does not provide transport, employ drivers or hold ride payments.</span></div></div>'
+    +   '<div class="footer-note">'+icon('info')+'<span>RideMate is a technology platform that connects students. It does not provide transport, employ drivers or hold ride payments.</span></div></div>'
     + col('Product',[['#/join?mode=signup&role=rider','Find a seat'],['#/join?mode=signup&role=driver','Offer a ride'],['#/commute','Daily Commute'],['#/zones','Pickup points']])
     + col('Safety',[['#/policies?tab=safety','Safety rules'],['#/policies?tab=community','Community guidelines'],['#/safety','Safety Centre'],['#/policies?tab=grievance','Report an issue']])
     + col('Legal',[['#/policies?tab=terms','Terms of use'],['#/policies?tab=ride','Ride terms'],['#/policies?tab=privacy','Privacy'],['#/policies?tab=payments','Payments & refunds'],['#/policies?tab=grievance','Grievance officer']])
     + col('Contact',[['#/support','Help centre'],['#/policies?tab=grievance','Report a problem'],['#/join?mode=login','Log in']].concat(state.me && state.me.role==='admin' ? [['#/admin','Staff console']] : []))
-    + '</div><div class="footer-bottom"><span>© '+new Date().getFullYear()+' CampusLift · '+esc(s.city||'')+'</span><span class="row gap-16 wrap-flex"><span>Emergency: '+esc(s.emergency||'112')+'</span>'+(s.womenHelpline?'<span>Women helpline: '+esc(s.womenHelpline)+'</span>':'')+'</span></div>'
+    + '</div><div class="footer-bottom"><span>© '+new Date().getFullYear()+' RideMate · '+esc(s.city||'')+'</span><span class="row gap-16 wrap-flex"><span>Emergency: '+esc(s.emergency||'112')+'</span>'+(s.womenHelpline?'<span>Women helpline: '+esc(s.womenHelpline)+'</span>':'')+'</span></div>'
     + '</div></footer>';
 }
 
@@ -108,8 +108,8 @@ function appShell(body, r){
     + '<div class="pop-wrap"><button class="avatar avatar-btn" data-action="toggle-pop" data-pop="user" aria-haspopup="true" aria-expanded="false" aria-label="Account menu">'+esc(state.me.initials)+'</button>'
     +   '<div class="popover popover-sm" data-pop-panel="user" role="region" aria-label="Account menu">'+userPopover()+'</div></div>'
     + '</div></header>';
-  const verifyBar = (!state.me.emailVerified && state.settings.smtp) ? '<div class="banner-demo"><div class="wrap wrap-wide"><span class="badge badge-amber">'+icon('mail')+'Verify email</span><span class="small">Confirm your college email to book and offer rides.</span><button class="btn btn-sm btn-outline" data-action="verify-email-open">Enter code</button></div></div>' : '';
-  const foot = '<footer class="app-foot"><div class="wrap wrap-wide row between wrap-flex"><span class="tiny muted">© '+new Date().getFullYear()+' CampusLift · '+esc(state.settings.campus||'')+' · Emergency '+esc(state.settings.emergency||'112')+'</span>'
+  const verifyBar = (!state.me.emailVerified && state.settings.smtp) ? '<div class="banner-demo"><div class="wrap wrap-wide"><span class="badge badge-amber">'+icon('mail')+'Verify email</span><span class="small">Confirm your email to book and offer rides.</span><button class="btn btn-sm btn-outline" data-action="verify-email-open">Enter code</button></div></div>' : '';
+  const foot = '<footer class="app-foot"><div class="wrap wrap-wide row between wrap-flex"><span class="tiny muted">© '+new Date().getFullYear()+' RideMate · '+esc(state.settings.campus||'')+' · Emergency '+esc(state.settings.emergency||'112')+'</span>'
     + '<span class="row gap-16 tiny"><a class="link" href="#/policies?tab=privacy">Privacy</a><a class="link" href="#/policies?tab=terms">Terms</a><a class="link" href="#/support">Support</a><a class="link" href="#/safety">Safety</a></span></div></footer>';
   return '<div class="app-shell'+(collapsed?' is-collapsed':'')+'">'+sidebarHTML(r)+'<div class="app-main">'+topbar+offlineBanner()+ridesPausedBanner()+verifyBar
     + '<main id="view" tabindex="-1" class="has-mobile-nav"><div class="wrap wrap-wide view-in">'+body+'</div></main>'+foot+'</div></div>'+mobileNav(r.nav);
@@ -131,7 +131,7 @@ function openMoreSheet(){
 function adminShell(body, r){
   const A = state.admin || {stats:{}}; const st = A.stats||{};
   const badge = {drivers:st.pendingDrivers, safety:st.openReports, support:st.openTickets};
-  const side = '<aside class="sidebar sidebar-dark admin-side" aria-label="Staff navigation"><div class="sb-top"><a href="#/admin" class="brand"><span class="brand-mark">'+icon('route')+'</span><span>CampusLift <small class="staff-tag">Staff</small></span></a></div>'
+  const side = '<aside class="sidebar sidebar-dark admin-side" aria-label="Staff navigation"><div class="sb-top"><a href="#/admin" class="brand"><span class="brand-mark">'+icon('route')+'</span><span>RideMate <small class="staff-tag">Staff</small></span></a></div>'
     + '<div class="sb-scroll"><div class="sb-group"><div class="sb-items">'+adminPages().map(([k,l,i])=>'<a class="sb-item'+(r.nav===k?' is-active':'')+'" href="#/admin'+(k==='overview'?'':'/'+k)+'" '+(r.nav===k?'aria-current="page"':'')+'>'+icon(i)+'<span class="sb-lbl">'+esc(l)+'</span>'+(badge[k]?'<span class="sb-badge">'+badge[k]+'</span>':'')+'</a>').join('')+'</div></div></div>'
     + '<a href="#/app" class="sb-user"><span class="avatar" style="background:var(--teal);color:#062421">'+icon('arrow-left','','style="width:16px;height:16px"')+'</span><span class="sb-user-t"><b>Back to the app</b><small>'+esc(state.me.name)+'</small></span></a></aside>';
   const title = (ADMIN_PAGES.find(p=>p[0]===r.nav)||[])[1]||'Admin';

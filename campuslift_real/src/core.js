@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CAMPUSLIFT — core: state, API client, live events, router, overlays, render
+   RIDEMATE — core: state, API client, live events, router, overlays, render
    ========================================================================== */
 const state = {
   route:'/', params:{}, theme:'light', motion:'full',
@@ -224,7 +224,7 @@ function render(){
   let body; try{ body = screen ? screen(params, r) : '<div class="wrap section"><h1>Not found</h1></div>'; }catch(e){ console.error(e); body = '<div class="card card-pad"><b>Something went wrong showing this page.</b><p class="small muted">'+esc(e.message)+'</p></div>'; }
   const html = r.group==='admin' ? adminShell(body, r) : r.group==='app' ? appShell(body, r, params) : publicShell(body, r);
   el('#app').innerHTML = html;
-  document.title = (r.title||'CampusLift') + ' · CampusLift';
+  document.title = (r.title||'RideMate') + ' · RideMate';
   applyTheme(); applyMotion();
   const view = el('#view');
   if(prevRoute!==path && view && state.motion!=='reduced' && !window.__vt) view.classList.add('page-in');

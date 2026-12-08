@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CAMPUSLIFT V3 PRO — Cinematic marketing chapters
+   RIDEMATE V3 PRO — Cinematic marketing chapters
    Scroll-scrubbed film hero · marquee · image chapter · product reel ·
    rule counters · film player. Assets are original renders made for this
    build (assets/film, assets/img, assets/shots) — no stock or AI-licensed media.
@@ -15,7 +15,7 @@ const CINE_BEATS = [
 ];
 
 function filmHero(){
-  return '<section class="cine" data-cine aria-label="CampusLift introduction and illustrative ride film">'
+  return '<section class="cine" data-cine aria-label="RideMate introduction and illustrative ride film">'
     + '<div class="cine-sticky">'
     +   '<div class="cine-media" aria-hidden="true">'
     +     '<img class="cine-poster" src="'+ASSET+'film/poster.jpg" alt="" decoding="async" fetchpriority="high">'
@@ -27,13 +27,13 @@ function filmHero(){
     +     '<div class="cine-copy" data-cine-copy>'
     +       '<div class="row gap-10 wrap-flex cine-badges"><span class="badge badge-glass">'+icon('sparkles')+'VIT-AP · Amaravati</span><span class="badge badge-glass">'+icon('shield-check')+'Verified students · 18+</span></div>'
     +       '<h1 class="cine-h1"><span class="ch-line" data-split-chars>Your campus route.</span><span class="ch-line kinetic-pro" data-split-chars>One shared seat.</span></h1>'
-    +       '<p class="lead cine-lead">CampusLift connects <b>verified students</b> who are already travelling with students who need a seat on the same route. Pick an approved pickup point, see the fare up front, coordinate in-app — never by sharing a phone number.</p>'
+    +       '<p class="lead cine-lead">RideMate connects <b>verified students</b> who are already travelling with students who need a seat on the same route. Pick an approved pickup point, see the fare up front, coordinate in-app — never by sharing a phone number.</p>'
     +       '<div class="row gap-12 wrap-flex cine-ctas">'
     +         '<a href="#/join?mode=signup&role=rider" class="btn btn-lg btn-teal" data-magnetic>'+icon('search')+'Find a seat</a>'
     +         '<a href="#/join?mode=signup&role=driver" class="btn btn-lg btn-ghost-light" data-magnetic>'+icon('plus-circle')+'Offer a ride</a>'
     +         '<button class="btn btn-lg btn-play" data-action="film-open" aria-label="Watch the 10-second illustrative film">'+'<span class="play-ring">'+icon('play')+'</span>Watch the film</button>'
     +       '</div>'
-    +       '<div class="row gap-16 wrap-flex hero-micro cine-micro"><span>'+icon('check-circle')+'College-email sign-up</span><span>'+icon('check-circle')+'Fare shown before you ask</span><span>'+icon('check-circle')+'No phone numbers shared</span></div>'
+    +       '<div class="row gap-16 wrap-flex hero-micro cine-micro"><span>'+icon('check-circle')+'Email sign-up</span><span>'+icon('check-circle')+'Fare shown before you ask</span><span>'+icon('check-circle')+'No phone numbers shared</span></div>'
     +     '</div>'
     +     '<div class="cine-trip" data-cine-trip aria-hidden="true">'
     +       '<div class="ct-row"><span class="avatar avatar-sm avatar-teal">RK</span><div class="grow"><b>Ravi · Pulsar 150</b><small>Verified · 4.9 ★ · 86 rides</small></div><b class="num ct-fare">₹30</b></div>'
@@ -96,9 +96,9 @@ function reelSection(){
     +     '<div class="reel-meta"><span class="num" data-reel-count>01 / 0'+REEL.length+'</span><div class="reel-bar"><i data-reel-bar></i></div><a href="#/join?mode=signup" class="btn btn-outline btn-sm">'+icon('user')+'Create your account</a></div></div>'
     +   '<div class="reel-viewport"><div class="reel-track" data-reel-track>'
     +     REEL.map((r,i)=>'<article class="reel-card" data-reel-card>'
-            + '<a class="device" href="#'+r.to+'" data-tilt aria-label="Open '+esc(r.tag)+' "><span class="device-screen"><span class="device-status" aria-hidden="true"><b>8:00</b><span class="device-island"></span><i></i></span><img src="'+ASSET+'shots/'+r.img+'.webp" alt="Screenshot of the CampusLift '+esc(r.tag)+' screen with fictional demo data" loading="lazy" decoding="async" width="390" height="844"></span><span class="device-glare"></span></a>'
+            + '<a class="device" href="#'+r.to+'" data-tilt aria-label="Open '+esc(r.tag)+' "><span class="device-screen"><span class="device-status" aria-hidden="true"><b>8:00</b><span class="device-island"></span><i></i></span><img src="'+ASSET+'shots/'+r.img+'.webp" alt="Screenshot of the RideMate '+esc(r.tag)+' screen with fictional demo data" loading="lazy" decoding="async" width="390" height="844"></span><span class="device-glare"></span></a>'
             + '<div class="reel-cap"><span class="badge badge-outline">'+String(i+1).padStart(2,'0')+' · '+esc(r.tag)+'</span><h3>'+esc(r.t)+'</h3><p>'+esc(r.d)+'</p></div></article>').join('')
-    +     '<article class="reel-card is-desk" data-reel-card><div class="laptop" data-tilt><span class="laptop-bar"><i></i><i></i><i></i><em>campuslift · staff console</em></span><img src="'+ASSET+'shots/d-admin.webp" alt="Screenshot of the CampusLift staff console overview with fictional data" loading="lazy" decoding="async"></div>'
+    +     '<article class="reel-card is-desk" data-reel-card><div class="laptop" data-tilt><span class="laptop-bar"><i></i><i></i><i></i><em>ridemate · staff console</em></span><img src="'+ASSET+'shots/d-admin.webp" alt="Screenshot of the RideMate staff console overview with fictional data" loading="lazy" decoding="async"></div>'
             + '<div class="reel-cap"><span class="badge badge-navy">Behind the scenes</span><h3>A console with an audit trail</h3><p>Driver document reviews, SOS and safety cases, support replies, pickup zones and a pause switch — all audit-logged.</p></div></article>'
     +   '</div></div>'
     + '</div></section>';
@@ -124,7 +124,7 @@ function filmBand(){
   return '<section class="section-tight"><div class="wrap"><div class="film-band reveal clip-reveal">'
     + '<img class="fb-img" src="'+ASSET+'img/still-route.webp" alt="" loading="lazy" data-speed="-0.06">'
     + '<div class="fb-copy"><span class="eyebrow" style="color:var(--teal)">Ten seconds · no sound</span><h2 style="color:#fff">Watch one ride, from 7:58 to the campus gate.</h2>'
-    +   '<p style="color:rgba(255,255,255,.75);max-width:46ch">An original 3D film rendered for CampusLift. Captions describe every step; the route and people are illustrative.</p>'
+    +   '<p style="color:rgba(255,255,255,.75);max-width:46ch">An original 3D film rendered for RideMate. Captions describe every step; the route and people are illustrative.</p>'
     +   '<button class="btn btn-lg btn-white" data-action="film-open" data-magnetic><span class="play-ring dark">'+icon('play')+'</span>Play the film</button></div>'
     + '</div></div></section>';
 }
@@ -142,7 +142,7 @@ function openFilmPlayer(){
     +   '<span class="num tiny fp-time" id="fp-time">0:00 / 0:10</span>'
     +   '<button class="btn btn-ghost btn-sm" data-action="film-cc" aria-pressed="true">CC</button></div>'
     + '<p class="tiny muted" id="fp-desc">Synthetic illustration made for this prototype. It does not show real students, a real route or live data.</p>'
-    + '</div>', {label:'CampusLift film player', wide:true, bare:true});
+    + '</div>', {label:'RideMate film player', wide:true, bare:true});
   setTimeout(bindFilmPlayer, 30);
 }
 function bindFilmPlayer(){
