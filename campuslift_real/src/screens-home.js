@@ -152,7 +152,7 @@ function finalCta(){
 
 function HomeScreen(){
   if(!homeStats.loaded && !homeStats.loading){ homeStats.loading = true; api('/api/public/stats').then(r=>{ Object.assign(homeStats, r, {loaded:true}); if(state.route==='/') updateHomeLive(); }).catch(()=>{}); }
-  return filmHero() + clipSection() + rolesSection() + marqueeSection() + liveBand() + storySection() + imageChapter() + reelSection() + rulesSection() + safetySection() + filmBand() + faqSection() + finalCta();
+  return filmHero() + rolesSection() + marqueeSection() + liveBand() + storySection() + imageChapter() + reelSection() + rulesSection() + safetySection() + filmBand() + faqSection() + finalCta();
 }
 const homeStats = {loaded:false, loading:false, openTrips:0, students:0, completed:0, zones:[]};
 function rolesSection(){
