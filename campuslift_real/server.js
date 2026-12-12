@@ -6,7 +6,14 @@
    Everything is configured with environment variables — see README.md.
    ========================================================================== */
 'use strict';
-process.env.TZ = process.env.TZ || 'Asia/Kolkata';
+/* Ride times are India times. Hosts like Vercel run in UTC and fix TZ themselves, so set it here unconditionally
+   and also do the key date maths with an explicit +05:30 offset (APP_TZ / APP_TZ_OFFSET can change both). */
+process.env.TZ = process.env.APP_TZ || 'Asia/Kolkata';
+const TZ_OFFSET = process.env.APP_TZ_OFFSET || '+05:30';
+const TZ_OFFSET_MS = (TZ_OFFSET[0] === '-' ? -1 : 1) * ((+TZ_OFFSET.slice(1, 3)) * 60 + (+TZ_OFFSET.slice(4, 6) || 0)) * 60000;
+const localMs = (date, time) => Date.parse(date + 'T' + (time || '00:00') + ':00' + TZ_OFFSET);
+const todayLocal = () => new Date(Date.now() + TZ_OFFSET_MS).toISOString().slice(0, 10);
+const addDays = (date, n) => { const d = new Date(date + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 process.removeAllListeners('warning');
 const http = require('node:http');
 const fs = require('node:fs');
@@ -99,6 +106,8 @@ function S(k) { if (!SET_CACHE || now() - SET_AT > 2000) { SET_CACHE = Object.fr
 function settingsChanged() { SET_CACHE = null; }
 for (const [t, c] of [['zones', "region TEXT DEFAULT 'Vijayawada'"], ['zones', "kind TEXT DEFAULT 'pickup'"], ['trips', 'route_id INTEGER'], ['trips', 'to_lat REAL'], ['trips', 'to_lng REAL'], ['trips', 'km_manual REAL'],
   ['bookings', 'fare INTEGER'], ['bookings', 'code_tries INTEGER DEFAULT 0'], ['bookings', 'km REAL'], ['docs', 'data TEXT']]) db.addColumn(t, c);
+db.exec("CREATE TABLE IF NOT EXISTS rate_hits(key TEXT NOT NULL, at INTEGER NOT NULL)");
+db.exec("CREATE INDEX IF NOT EXISTS ix_rate_hits ON rate_hits(key, at)");
 db.exec("CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, data TEXT NOT NULL, created INTEGER NOT NULL)");
 db.exec("CREATE INDEX IF NOT EXISTS ix_events_user ON events(user_id, id)");
 db.exec("CREATE TABLE IF NOT EXISTS routes(id INTEGER PRIMARY KEY, name TEXT NOT NULL, via TEXT DEFAULT '', stops TEXT DEFAULT '[]', active INTEGER DEFAULT 1, created INTEGER NOT NULL)");
@@ -218,7 +227,7 @@ function domainAllowed(email) {
   if (!list.length) return true; const d = email.split('@')[1] || '';
   return list.some(x => d === x || d.endsWith('.' + x));
 }
-function tripTime(t) { return new Date(t.date + 'T' + t.depart + ':00').getTime(); }
+function tripTime(t) { return localMs(t.date, t.depart); }
 function audit(actor, action, target, reason) { run('INSERT INTO audit(actor_id,action,target,reason,created) VALUES(?,?,?,?,?)', actor || null, action, String(target || ''), reason || '', now()); }
 class HttpError extends Error { constructor(status, msg) { super(msg); this.status = status; } }
 const fail = (s, m) => { throw new HttpError(s, m); };
@@ -295,8 +304,14 @@ function userFrom(req) {
   u._token = t; return u;
 }
 function startSession(res, userId, req) { const t = tok(); run('INSERT INTO sessions(token,user_id,created,ua) VALUES(?,?,?,?)', t, userId, now(), clean(req.headers['user-agent'], 200)); setSession(res, t); }
-const rate = new Map();
-function limit(key, n, ms) { const t = now(); const a = (rate.get(key) || []).filter(x => t - x < ms); if (a.length >= n) fail(429, 'Too many attempts. Please wait a few minutes and try again.'); a.push(t); rate.set(key, a); }
+/* attempt limits live in the database, so every server copy (Vercel runs several) shares the same count */
+let ratePrune = 0;
+function limit(key, n, ms) {
+  const t = now(); key = String(key).slice(0, 160);
+  if (one('SELECT COUNT(*) c FROM rate_hits WHERE key=? AND at>?', key, t - ms).c >= n) fail(429, 'Too many attempts. Please wait a few minutes and try again.');
+  run('INSERT INTO rate_hits(key,at) VALUES(?,?)', key, t);
+  if (t - ratePrune > 600000) { ratePrune = t; run('DELETE FROM rate_hits WHERE at<?', t - 86400000); }
+}
 
 /* ---------------- public projections ---------------- */
 function publicUser(u) {
@@ -395,7 +410,7 @@ function needRides() { if (S('rides_enabled') !== '1') fail(423, 'Ride operation
 function blockedBetween(a, b) { return !!one('SELECT 1 FROM blocks WHERE (user_id=? AND blocked_id=?) OR (user_id=? AND blocked_id=?)', a, b, b, a); }
 
 function matchCommuters(t) {
-  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(t.date + 'T12:00:00').getDay()];
+  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(t.date + 'T12:00:00Z').getUTCDay()];
   const users = all("SELECT id, commute FROM users WHERE id<>? AND suspended=0", t.driver_id);
   const norm = (s) => String(s || '').toLowerCase();
   for (const u of users) {
@@ -575,7 +590,7 @@ R('GET', '/api/trips/search', ({ u, query }) => {
 function toMin(hm) { const [h, m] = String(hm || '0:0').split(':').map(Number); return h * 60 + (m || 0); }
 R('GET', '/api/trips/:id', ({ u, params }) => { const t = one('SELECT * FROM trips WHERE id=?', +params.id); if (!t) fail(404, 'Trip not found'); return { trip: tripOut(t, zoneMap(), u) }; });
 R('GET', '/api/public/stats', () => {
-  const today = new Date().toLocaleDateString('en-CA');
+  const today = todayLocal();
   return { openTrips: one("SELECT COUNT(*) c FROM trips WHERE status='open' AND date>=?", today).c, students: one('SELECT COUNT(*) c FROM users').c,
     completed: one("SELECT COUNT(*) c FROM bookings WHERE status='completed'").c, zones: all("SELECT name, area FROM zones WHERE status='approved' ORDER BY name"), settings: publicSettings() };
 }, { public: true });
@@ -584,7 +599,7 @@ R('POST', '/api/trips', ({ u, body }) => {
   const from = clean(body.from, 120), to = clean(body.to, 120) || S('destination'), date = clean(body.date, 10), depart = clean(body.depart, 5);
   if (!from || !to) fail(400, 'Add where you start and where you are going.');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}$/.test(depart)) fail(400, 'Choose a date and departure time.');
-  const start = new Date(date + 'T' + depart + ':00').getTime(); if (start < now() - 5 * 60e3) fail(400, 'That departure time has already passed.');
+  const start = localMs(date, depart); if (start < now() - 5 * 60e3) fail(400, 'That departure time has already passed.');
   if (start > now() + 30 * 864e5) fail(400, 'You can post rides up to 30 days ahead.');
   const dc = placeCoords(to); const kmManual = +body.km || null;
   if (!dc && !(kmManual > 0 && kmManual <= 200)) fail(400, 'We could not find “' + to + '” on the map. Enter the distance in km so the ₹' + S('rate_per_km') + '/km fare can be worked out.');
@@ -594,7 +609,7 @@ R('POST', '/api/trips', ({ u, body }) => {
   if (!pins.length) fail(400, 'Choose at least one approved pickup point.');
   const zmF = zoneMap(); const fares = pins.map(id => pinFare({ to_lat: dc ? dc.lat : null, to_lng: dc ? dc.lng : null, km_manual: kmManual, fare: 0 }, zmF[id]).fare); const fare = Math.max(0, ...fares);
   const dates = [date]; const rep = Math.min(10, Math.max(0, +body.repeat || 0));
-  for (let i = 1; i <= rep; i++) { const d = new Date(date + 'T12:00:00'); d.setDate(d.getDate() + i * 7); dates.push(d.toLocaleDateString('en-CA')); }
+  for (let i = 1; i <= rep; i++) { dates.push(addDays(date, i * 7)); }
   const ids = [];
   for (const d of dates) {
     const r = run('INSERT INTO trips(driver_id,from_text,to_text,date,depart,fare,seats,pins,notes,route_id,to_lat,to_lng,km_manual,created) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)', u.id, from, to, d, depart, fare, seats, JSON.stringify(pins), clean(body.notes, 300), body.route_id ? +body.route_id : null, dc ? dc.lat : null, dc ? dc.lng : null, dc ? null : kmManual, now());
@@ -639,12 +654,19 @@ BK('accept', ({ b, t, role, u, body }) => {
   if ((b.code_tries || 0) >= 5) fail(429, 'Too many wrong codes for this request. Ask the passenger to cancel and book again.');
   const code = String(body.code || body.otp || '').replace(/\D/g, '');
   if (code !== b.otp) { run('UPDATE bookings SET code_tries=COALESCE(code_tries,0)+1 WHERE id=?', b.id); fail(400, 'That ride code does not match. Ask the passenger for the 4-digit code shown on their booking.'); }
+  /* one accept per trip at a time, re-checked inside the lock, so two quick accepts can never fill the same seat twice */
+  db.tx(() => {
+  db.lockKey(t.id);
+  const fresh = one('SELECT status FROM bookings WHERE id=?', b.id); if (!fresh || fresh.status !== 'requested') fail(409, 'This request is no longer pending.');
+  const taken = one("SELECT COUNT(*) c FROM bookings WHERE trip_id=? AND status IN ('accepted','arrived','riding','completed')", t.id).c;
+  if (taken >= t.seats) fail(409, 'Your seat is already taken on this trip.');
   setStatus(b, 'accepted', 'Ride code verified · accepted by driver');
   notify(b.passenger_id, 'ride', 'Request accepted 🎉'.replace(' 🎉', ''), `${firstName(u.name)} accepted your ${t.depart} ride on ${t.date}. Chat is open.`, '/ride?id=' + b.id);
   if (taken + 1 >= t.seats) {
     run("UPDATE trips SET status='full' WHERE id=?", t.id);
     for (const o of all("SELECT * FROM bookings WHERE trip_id=? AND status='requested'", t.id)) { run("UPDATE bookings SET status='declined', cancel_reason='Seat filled', updated=? WHERE id=?", now(), o.id); notify(o.passenger_id, 'ride', 'Seat filled', `The ${t.depart} ride on ${t.date} was filled by another student. Try another trip.`, '/find'); push(o.passenger_id, { type: 'refresh' }); }
   }
+  });
 });
 BK('decline', ({ b, t, role, body }) => {
   if (role !== 'driver') fail(403, 'Only the driver can decline'); if (b.status !== 'requested') fail(409, 'This request is no longer pending.');
@@ -773,7 +795,7 @@ const A = (method, p, fn) => R(method, '/api/admin' + p, (ctx) => { if (ctx.u.ro
 const OWN = (method, p, fn) => A(method, p, (ctx) => { if (!isOwner(ctx.u)) fail(403, 'Only the owner can do this.'); return fn(ctx); });
 A('GET', '/state', ({ u }) => {
   const own = isOwner(u);
-  const zm = zoneMap(); const today = new Date().toLocaleDateString('en-CA');
+  const zm = zoneMap(); const today = todayLocal();
   const users = all('SELECT * FROM users ORDER BY id DESC LIMIT 500').map(x => Object.assign(selfUser(x), { lastSeen: x.last_seen, suspendReason: x.suspend_reason, docs: all('SELECT id,kind,filename,size,expiry,status,created FROM docs WHERE user_id=?', x.id) }));
   const name = (id) => { const x = one('SELECT name FROM users WHERE id=?', id); return x ? x.name : 'Deleted user'; };
   return {
@@ -781,7 +803,7 @@ A('GET', '/state', ({ u }) => {
       openTrips: one("SELECT COUNT(*) c FROM trips WHERE status IN ('open','full') AND date>=?", today).c, activeRides: one("SELECT COUNT(*) c FROM bookings WHERE status IN ('arrived','riding')").c,
       completed: one("SELECT COUNT(*) c FROM bookings WHERE status='completed'").c, openReports: one("SELECT COUNT(*) c FROM reports WHERE status<>'closed'").c,
       openSOS: one("SELECT COUNT(*) c FROM reports WHERE kind='sos' AND status<>'closed'").c, openTickets: one("SELECT COUNT(*) c FROM tickets WHERE status<>'closed'").c,
-      requestsToday: one('SELECT COUNT(*) c FROM bookings WHERE created>?', new Date(today + 'T00:00:00').getTime()).c },
+      requestsToday: one('SELECT COUNT(*) c FROM bookings WHERE created>?', localMs(today, '00:00')).c },
     users, zones: Object.values(zm), routes: all('SELECT * FROM routes WHERE active=1 ORDER BY id').map(r => Object.assign(r, { stops: J(r.stops, []) })),
     reports: all('SELECT * FROM reports ORDER BY (status=\'closed\'), id DESC LIMIT 300').map(r => Object.assign(r, { loc: J(r.loc, null), reporter: name(r.reporter_id), subject: r.subject_id ? name(r.subject_id) : '' })),
     tickets: all("SELECT * FROM tickets ORDER BY (status='closed'), updated DESC LIMIT 300").map(t => Object.assign(t, { user: name(t.user_id), email: (one('SELECT email FROM users WHERE id=?', t.user_id) || {}).email, msgs: all('SELECT * FROM ticket_msgs WHERE ticket_id=? ORDER BY id', t.id) })),

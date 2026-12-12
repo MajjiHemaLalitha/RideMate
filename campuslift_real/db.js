@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CampusLift — database layer (zero dependencies)
+   RideMate — database layer (zero dependencies)
    - No DATABASE_URL  → built-in SQLite file (local use: `node server.js`)
    - DATABASE_URL set → PostgreSQL (Neon on Vercel, or any Postgres)
    Both expose the same synchronous one/all/run/exec API, so the app code is
@@ -30,7 +30,9 @@ function openSqlite(file) {
     all: (sql, ...a) => q(sql).all(...fix(a)),
     run: (sql, ...a) => { const r = q(sql).run(...fix(a)); return { changes: Number(r.changes), lastInsertRowid: Number(r.lastInsertRowid) }; },
     addColumn: (table, col) => { try { db.exec(`ALTER TABLE ${table} ADD COLUMN ${col}`); } catch {} },
-    lock() {}, unlock() {}
+    lock() {}, unlock() {},
+    tx(fn) { db.exec('BEGIN IMMEDIATE'); try { const r = fn(); db.exec('COMMIT'); return r; } catch (e) { try { db.exec('ROLLBACK'); } catch {} throw e; } },
+    lockKey() {} // BEGIN IMMEDIATE already lets only one writer in
   };
 }
 
@@ -219,7 +221,10 @@ function openPostgres(url) {
     addColumn: (table, col) => { call(ddlToPg(`ALTER TABLE ${table} ADD COLUMN IF NOT EXISTS ${col}`), [], true); },
     /* transaction-scoped lock: safe through connection poolers (PgBouncer / Neon -pooler) */
     lock() { call('BEGIN; SELECT pg_advisory_xact_lock(424242)', [], true); },
-    unlock() { call('COMMIT', [], true); }
+    unlock() { call('COMMIT', [], true); },
+    /* all-or-nothing block; lockKey() inside it makes other servers wait their turn for the same trip */
+    tx(fn) { call('BEGIN', [], true); try { const r = fn(); call('COMMIT', [], true); return r; } catch (e) { try { call('ROLLBACK', [], true); } catch {} throw e; } },
+    lockKey(k) { call('SELECT pg_advisory_xact_lock(' + (Math.floor(+k) || 0) + ')', [], true); }
   };
 }
 
