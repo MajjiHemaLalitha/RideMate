@@ -165,31 +165,3 @@ act('film-open', ()=>openFilmPlayer());
 act('film-toggle', ()=>{ const v = el('#film-video'); if(v){ v.paused ? v.play() : v.pause(); } });
 act('film-cc', t=>{ const on = t.getAttribute('aria-pressed')!=='true'; t.setAttribute('aria-pressed', on); const c = el('#fp-cap'); if(c) c.hidden = !on; });
 
-/* ==========================================================================
-   Kerb-to-campus: two real clips, scrubbed by scroll, with scale-to-fullscreen
-   ========================================================================== */
-const CLIPS = { a:{n:94, dir:'a'}, b:{n:66, dir:'b'} };
-const CLIP_BEATS = [
-  {a:.14, b:.30, k:'01 · Wait', t:'Helmet in hand. At an approved pin.', s:'Pickups only happen at public, lit points that campus admins approved.'},
-  {a:.32, b:.52, k:'01 · Wait', t:'Your ride code is ready.', s:'Four digits on your booking. The driver types it to accept — no code, no ride.'},
-  {a:.62, b:.76, k:'02 · Pickup', t:'A verified student pulls in.', s:'Same route, same time. Licence, RC and insurance were checked before they could post.'},
-  {a:.77, b:.90, k:'03 · Ride', t:'Code matched. Helmet on. Go.', s:'Location is shared only for this ride, and SOS is one long-press away.'}
-];
-function clipSection(){
-  return '<section class="kerb" data-kerb aria-label="From the kerb to campus — a scroll-driven film">'
-    + '<div class="kerb-sticky">'
-    +   '<div class="kerb-type" aria-hidden="true"><span data-kt="0">WAIT</span><span data-kt="1">MATCH</span><span data-kt="2">RIDE</span></div>'
-    +   '<div class="kerb-intro" data-kerb-intro><span class="eyebrow" style="color:var(--teal)">The kerb to the campus gate</span><h2>One seat that was going<br>to be empty anyway.</h2><p class="small">Scroll to ride along.</p></div>'
-    +   '<figure class="kerb-frame" data-kerb-frame>'
-    +     '<img class="kerb-poster" src="assets/clips/poster-1.webp" alt="" decoding="async">'
-    +     '<canvas class="kerb-canvas" data-kerb-canvas aria-hidden="true"></canvas>'
-    +     '<i class="kerb-flash" data-kerb-flash></i><i class="kerb-shade"></i><i class="kerb-bars"><b></b><b></b></i>'
-    +     '<div class="kerb-beats">'+CLIP_BEATS.map((b,i)=>'<div class="kerb-beat" data-kb="'+i+'" data-a="'+b.a+'" data-b="'+b.b+'" aria-hidden="true"><span class="cb-k">'+esc(b.k)+'</span><b>'+esc(b.t)+'</b><small>'+esc(b.s)+'</small></div>').join('')+'</div>'
-    +     '<div class="kerb-outro" data-kerb-outro><h2>Same route.<br>One shared seat.</h2><div class="row gap-10 wrap-flex"><a class="btn btn-lg btn-white" href="#/join?mode=signup&role=rider" tabindex="-1">'+icon('search')+'Find a seat</a><a class="btn btn-lg btn-teal" href="#/join?mode=signup&role=driver" tabindex="-1">'+icon('plus-circle')+'Offer a ride</a></div></div>'
-    +   '</figure>'
-    +   '<ol class="kerb-chapters" aria-hidden="true"><li data-kc="0"><i></i>Wait</li><li data-kc="1"><i></i>Pickup</li><li data-kc="2"><i></i>Ride</li></ol>'
-    +   '<div class="kerb-progress" aria-hidden="true"><i data-kerb-bar></i></div>'
-    + '</div>'
-    + '<p class="sr-only">A student waits with a helmet at an approved pickup point at golden hour. A verified student rider pulls up on a motorcycle; they check the pickup code and ride away together.</p>'
-    + '</section>';
-}

@@ -72,7 +72,7 @@ function clampN(v,a,b){ return Math.max(a, Math.min(b, v)); }
 function tick(){
   if(!MO.loop) return;
   const y = window.scrollY, vw = window.innerWidth, vh = window.innerHeight;
-  const key = y + ':' + vw + ':' + vh + ':' + MO.film.ready.length + ':' + KERB.v;
+  const key = y + ':' + vw + ':' + vh + ':' + MO.film.ready.length;
   if(key!==MO.last){
     MO.last = key;
     /* film hero */
@@ -101,7 +101,6 @@ function tick(){
       const st = el('[data-cine-stage]'); if(st && st.textContent!==stage) st.textContent = stage;
       const bar = el('[data-cine-bar]'); if(bar) bar.style.transform = 'scaleX('+p.toFixed(4)+')';
     }
-    kerbTick(vw, vh);
     /* horizontal reel */
     const reel = el('[data-reel]'); const track = el('[data-reel-track]');
     if(reel && track && reel.classList.contains('is-pinned')){
@@ -159,8 +158,6 @@ function motionInit(){
   if(!full){ MO.loop = false; els('[data-split-done]').forEach(n=>n.classList.add('is-in')); return; }
   const cine = el('[data-cine]');
   const reel = el('[data-reel]');
-  const kerb = el('[data-kerb]');
-  if(kerb) requestAnimationFrame(()=>kerb.classList.add('is-ready'));
   if(reel){ reel.classList.toggle('is-pinned', window.innerWidth>=900); }
   if(cine){
     const save = navigator.connection && navigator.connection.saveData;
@@ -168,10 +165,10 @@ function motionInit(){
     requestAnimationFrame(()=>cine.classList.add('is-ready'));
   }
   MO.last = -1;
-  if(!MO.loop && (cine || reel || kerb || el('[data-speed]'))){ MO.loop = true; requestAnimationFrame(tick); }
-  if(!cine && !reel && !kerb && !el('[data-speed]')) MO.loop = false;
+  if(!MO.loop && (cine || reel || el('[data-speed]'))){ MO.loop = true; requestAnimationFrame(tick); }
+  if(!cine && !reel && !el('[data-speed]')) MO.loop = false;
 }
-function hdrDark(){ const over = ['[data-cine]','[data-kerb]'].some(q=>{ const n = el(q); if(!n) return false; const r = n.getBoundingClientRect(); return r.top < 60 && r.bottom > 70; }); document.body.classList.toggle('hdr-dark', over); }
+function hdrDark(){ const over = ['[data-cine]'].some(q=>{ const n = el(q); if(!n) return false; const r = n.getBoundingClientRect(); return r.top < 60 && r.bottom > 70; }); document.body.classList.toggle('hdr-dark', over); }
 window.addEventListener('scroll', hdrDark, {passive:true});
 window.addEventListener('resize', ()=>{ const reel = el('[data-reel]'); if(reel){ reel.classList.toggle('is-pinned', window.innerWidth>=900); if(window.innerWidth<900){ const t = el('[data-reel-track]'); if(t) t.style.transform=''; } } MO.last = -1; });
 
@@ -310,63 +307,3 @@ function impactWidget(){
     + '</div></section>';
 }
 
-/* ---------- kerb-to-campus clip sequences ---------- */
-const KERB = { v:0, seq:{}, drawn:'' };
-function kerbSeq(id){
-  if(KERB.seq[id]) return KERB.seq[id];
-  const c = CLIPS[id]; const S = KERB.seq[id] = {n:c.n, imgs:[], ready:[]};
-  const order = [], seen = {};
-  [12,6,3,1].forEach(st=>{ for(let i=0;i<c.n;i+=st){ if(!seen[i]){ seen[i]=1; order.push(i); } } }); if(!seen[c.n-1]) order.push(c.n-1);
-  let k = 0, fly = 0;
-  const next = ()=>{ while(fly<6 && k<order.length){ const i = order[k++]; fly++; const im = new Image(); im.decoding = 'async';
-    im.onload = ()=>{ S.imgs[i] = im; S.ready[i] = true; fly--; KERB.v++; next(); }; im.onerror = ()=>{ fly--; next(); };
-    im.src = 'assets/clips/'+c.dir+'/'+String(i+1).padStart(3,'0')+'.webp'; } };
-  next(); return S;
-}
-function kerbNearest(S, i){ if(S.ready[i]) return i; for(let d=1; d<S.n; d++){ if(S.ready[i-d]) return i-d; if(S.ready[i+d]) return i+d; } return -1; }
-function kerbDraw(cv, layers){
-  const dpr = Math.min(1.75, window.devicePixelRatio||1);
-  const w = Math.round(cv.clientWidth*dpr), h = Math.round(cv.clientHeight*dpr); if(!w || !h) return;
-  const key = layers.map(l=>l.id+l.i+':'+l.a.toFixed(2)+':'+l.z.toFixed(3)).join('|')+w+'x'+h;
-  if(key===KERB.drawn) return;
-  if(cv.width!==w || cv.height!==h){ cv.width = w; cv.height = h; }
-  const ctx = cv.getContext('2d'); let drew = false;
-  layers.forEach((l,j)=>{ const S = KERB.seq[l.id]; if(!S) return; const i = kerbNearest(S, l.i); if(i<0) return; const im = S.imgs[i];
-    const sc = Math.max(w/im.naturalWidth, h/im.naturalHeight)*l.z; const dw = im.naturalWidth*sc, dh = im.naturalHeight*sc;
-    ctx.globalAlpha = l.a; if(j===0 && l.a<1){ ctx.fillStyle = '#0B1622'; ctx.fillRect(0,0,w,h); } ctx.drawImage(im, (w-dw)*(w<h ? (l.id==='a'?.3:.42) : .5), (h-dh)/2, dw, dh); drew = true; });
-  ctx.globalAlpha = 1; if(drew){ KERB.drawn = key; cv.classList.add('is-live'); }
-}
-function kerbTick(vw, vh){
-  const k = el('[data-kerb]'); if(!k) return;
-  const r = k.getBoundingClientRect();
-  if(r.top < vh*2.2 && r.bottom > -vh){ kerbSeq('a'); if(r.top < vh) kerbSeq('b'); }
-  const p = sectionProgress(k); k.style.setProperty('--kp', p.toFixed(4));
-  const E = t=>{ t = clampN(t,0,1); return 1-Math.pow(1-t,3); };
-  const enter = E(p/.12), exit = E((p-.92)/.08);
-  const frame = el('[data-kerb-frame]');
-  if(frame){
-    const narrow = vw < 760;
-    const s0 = narrow ? .84 : .56;
-    const sc = (s0 + (1-s0)*enter) * (1 - .14*exit);
-    const rad = (1-enter)*40 + exit*28;
-    frame.style.transform = 'translate3d(0,'+((1-enter)*(narrow?4:11)).toFixed(2)+'vh,0) scale('+sc.toFixed(4)+')';
-    frame.style.borderRadius = rad.toFixed(1)+'px';
-  }
-  const intro = el('[data-kerb-intro]'); if(intro){ const t = clampN(p/.07,0,1); intro.style.opacity = (1-t).toFixed(3); intro.style.transform = 'translate3d(0,'+(-t*40).toFixed(1)+'px,0)'; }
-  /* which frames */
-  const A = CLIPS.a.n, Bn = CLIPS.b.n; let layers;
-  const zoomA = 1 + .07*clampN((p-.12)/.44,0,1), zoomB = 1.02 + .05*clampN((p-.62)/.3,0,1);
-  if(p < .56) layers = [{id:'a', i: Math.round(clampN((p-.12)/.44,0,1)*(A-1)), a:1, z:zoomA}];
-  else if(p < .62){ const t = (p-.56)/.06; layers = [{id:'a', i:A-1, a:1, z:zoomA + t*.08}, {id:'b', i:0, a:E(t), z:1.12 - t*.1}]; }
-  else layers = [{id:'b', i: Math.round(clampN((p-.62)/.30,0,1)*(Bn-1)), a:1, z:zoomB}];
-  const cv = el('[data-kerb-canvas]'); if(cv) kerbDraw(cv, layers);
-  const fl = el('[data-kerb-flash]'); if(fl) fl.style.opacity = Math.max(0, 1 - Math.abs(p-.595)/.025).toFixed(3);
-  els('.kerb-beat').forEach(b=>{ const a = +b.dataset.a, e = +b.dataset.b; const kin = clampN((p-a)/.03,0,1), kout = 1-clampN((p-(e-.03))/.03,0,1); const v = Math.min(kin,kout);
-    b.style.opacity = v.toFixed(3); b.style.transform = 'translate3d('+((1-kin)*-30 + (1-kout)*30).toFixed(1)+'px,0,0)'; b.style.clipPath = 'inset(0 '+((1-kin)*100).toFixed(1)+'% 0 0)'; b.setAttribute('aria-hidden', v>.5?'false':'true'); });
-  const ch = p < .56 ? 0 : p < .77 ? 1 : 2;
-  els('[data-kc]').forEach(n=>n.classList.toggle('is-on', +n.dataset.kc===ch));
-  els('[data-kt]').forEach((n,i)=>{ const sp = [1, -.8, .6][i]; n.style.transform = 'translate3d('+((p-.5)*sp*60).toFixed(2)+'vw,0,0)'; n.classList.toggle('is-on', i===ch && p>.1 && p<.93); });
-  const out = el('[data-kerb-outro]'); if(out){ const t = clampN((p-.91)/.05,0,1); out.style.opacity = t.toFixed(3); out.style.transform = 'translate3d(0,'+((1-t)*30).toFixed(1)+'px,0)'; out.style.pointerEvents = t>.6?'auto':'none'; els('a', out).forEach(a=>a.tabIndex = t>.6?0:-1); }
-  const bar = el('[data-kerb-bar]'); if(bar) bar.style.transform = 'scaleX('+p.toFixed(4)+')';
-  k.classList.toggle('is-active', p>0 && p<1);
-}
